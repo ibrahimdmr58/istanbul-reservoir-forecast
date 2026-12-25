@@ -1,0 +1,131 @@
+{
+  "scale": {
+    "1": 1.0,
+    "2": 0.831,
+    "3": 0.803,
+    "4": 0.771,
+    "5": 0.761,
+    "6": 0.761,
+    "7": 0.753
+  },
+  "selection_2014_2018": {
+    "1": {
+      "days": 1826,
+      "mae": 0.126,
+      "unchanged": 0.294,
+      "coverage_pct": 80.1
+    },
+    "2": {
+      "days": 1826,
+      "mae": 0.227,
+      "unchanged": 0.573,
+      "coverage_pct": 79.8
+    },
+    "3": {
+      "days": 1826,
+      "mae": 0.325,
+      "unchanged": 0.845,
+      "coverage_pct": 80.0
+    },
+    "4": {
+      "days": 1826,
+      "mae": 0.422,
+      "unchanged": 1.11,
+      "coverage_pct": 80.0
+    },
+    "5": {
+      "days": 1826,
+      "mae": 0.514,
+      "unchanged": 1.37,
+      "coverage_pct": 79.9
+    },
+    "6": {
+      "days": 1826,
+      "mae": 0.598,
+      "unchanged": 1.627,
+      "coverage_pct": 80.0
+    },
+    "7": {
+      "days": 1826,
+      "mae": 0.675,
+      "unchanged": 1.881,
+      "coverage_pct": 80.0
+    }
+  },
+  "test_2019_2024": {
+    "1": {
+      "days": 1876,
+      "mae": 0.103,
+      "unchanged": 0.283,
+      "coverage_pct": 86.0
+    },
+    "2": {
+      "days": 1876,
+      "mae": 0.188,
+      "unchanged": 0.554,
+      "coverage_pct": 83.3
+    },
+    "3": {
+      "days": 1876,
+      "mae": 0.269,
+      "unchanged": 0.819,
+      "coverage_pct": 84.6
+    },
+    "4": {
+      "days": 1876,
+      "mae": 0.348,
+      "unchanged": 1.08,
+      "coverage_pct": 83.7
+    },
+    "5": {
+      "days": 1876,
+      "mae": 0.428,
+      "unchanged": 1.338,
+      "coverage_pct": 83.4
+    },
+    "6": {
+      "days": 1876,
+      "mae": 0.504,
+      "unchanged": 1.593,
+      "coverage_pct": 83.8
+    },
+    "7": {
+      "days": 1876,
+      "mae": 0.581,
+      "unchanged": 1.847,
+      "coverage_pct": 82.7
+    }
+  },
+  "since_2026": {
+    "1": {
+      "days": 155,
+      "mae": 0.221,
+      "unchanged": 0.426,
+      "coverage_pct": 65.8
+    },
+    "2": {
+      "days": 8,
+      "mae": 0.308,
+      "unchanged": 1.037,
+      "coverage_pct": 87.5
+    },
+    "3": {
+      "days": 5,
+      "mae": 0.119,
+      "unchanged": 0.5,
+      "coverage_pct": 100.0
+    },
+    "4": {
+      "days": 5,
+      "mae": 1.095,
+      "unchanged": 2.26,
+      "coverage_pct": 60.0
+    },
+    "5": {
+      "days": 1,
+      "mae": 0.145,
+      "unchanged": 1.4,
+      "coverage_pct": 100.0
+    }
+  }
+}

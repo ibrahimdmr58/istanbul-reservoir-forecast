@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İstanbul Baraj Doluluk Tahmini</title>
+<meta name="description" content="İstanbul barajlarının doluluk oranı için günlük, 7 günlük ve 90 günlük tahminler.">
+<link rel="stylesheet" href="style.css">
+<script src="settings.js"></script>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1 data-en="Istanbul Reservoir Level Forecast">İstanbul Baraj Doluluk Tahmini</h1>
+    <div class="settings">
+      <button type="button" id="language">EN</button>
+      <button type="button" id="theme">
+        <svg id="moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg id="sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+  <section>
+    <h2 data-en="About the project">Proje nedir?</h2>
+    <p data-en="This project forecasts the level of the ten reservoirs that supply Istanbul with water, using open data. The forecasts come from machine learning models trained on level records going back to 2000 and on rainfall, temperature and evaporation data.">Bu proje, İstanbul'a su sağlayan on barajın doluluk oranını açık verilerle tahmin eder. Tahminler, 2000 yılına uzanan doluluk kayıtları ile yağış, sıcaklık ve buharlaşma verileri üzerinde eğitilen makine öğrenmesi modelleriyle üretilir.</p>
+    <p data-en="The page shows the latest measurement with forecasts for the next day, 7 days and 90 days. Past forecasts are compared with the published measurements.">Sayfada güncel ölçümün yanı sıra ertesi gün, 7 gün ve 90 gün için tahminler yer alır. Geçmiş tahminler, açıklanan ölçümlerle karşılaştırılır.</p>
+  </section>
+  <p class="status" id="status" role="status" data-en="Loading current data…">Güncel veri alınıyor…</p>
+
+  <div class="pair" id="overview" hidden>
+    <section>
+      <h2 id="last-title"></h2>
+      <div class="big" id="last-value"></div>
+      <p id="last-forecast"></p>
+    </section>
+    <section>
+      <h2 id="next-title"></h2>
+      <div class="big" id="next-value"></div>
+      <p id="next-note"></p>
+    </section>
+  </div>
+
+  <section>
+    <div class="head">
+      <div>
+        <h2 data-en="Measured and forecast level">Ölçülen ve tahmin edilen doluluk</h2>
+        <div class="muted" data-en="All reservoirs, % of capacity">Toplam doluluk oranı, %</div>
+      </div>
+      <div class="range" role="group" aria-label="Gösterilecek dönem" data-label-en="Period shown">
+        <button type="button" data-days="30" data-en="30 days">30 gün</button>
+        <button type="button" data-days="90" data-en="90 days">90 gün</button>
+        <button type="button" data-days="0" data-en="All">Tümü</button>
+      </div>
+    </div>
+    <div class="legend">
+      <span><svg width="22" height="10" aria-hidden="true"><path d="M1 5H21" stroke="var(--actual)" stroke-width="2"/></svg><span data-en="Measured">Ölçülen</span></span>
+      <span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="3.5" fill="none" stroke="var(--series)" stroke-width="1.5"/></svg><span data-en="Forecast">Tahmin</span></span>
+      <span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="var(--series)"/></svg><span data-en="Forecast for coming days">Gelecek günlerin tahmini</span></span>
+    </div>
+    <div id="chart" class="chart"><div class="tooltip" hidden></div></div>
+  </section>
+
+  <section id="week-section">
+    <h2 data-en="7-day forecast">7 günlük tahmin</h2>
+    <div class="muted" id="week-note"></div>
+    <div class="scroll full" id="week-box" tabindex="0" role="region" aria-label="7 günlük tahmin tablosu" data-label-en="7-day forecast table">
+      <table class="compact"><thead><tr><th scope="col" data-en="Day">Gün</th><th scope="col" data-en="Forecast">Tahmin</th><th scope="col" data-en="Interval">Aralık</th><th scope="col" data-en="Rain">Yağış</th></tr></thead><tbody id="week"></tbody></table>
+    </div>
+  </section>
+
+  <section id="record-section" hidden>
+    <h2 data-en="Forecast performance">Tahmin performansı</h2>
+    <div class="muted" id="record-note"></div>
+    <div class="horizons" id="record"></div>
+  </section>
+
+  <section id="dams-section">
+    <h2 data-en="Level by reservoir">Baraj bazında doluluk</h2>
+    <div class="muted" id="dams-note" role="status" data-en="Loading reservoir data…">Baraj verileri yükleniyor…</div>
+    <div class="scroll full" id="dams-box" tabindex="0" role="region" aria-label="Baraj tablosu" data-label-en="Reservoir table" hidden>
+      <table class="compact"><thead><tr><th scope="col" data-en="Reservoir">Baraj</th><th scope="col" data-en="Measured">Ölçülen</th><th scope="col" data-en="Forecast">Tahmin</th><th scope="col" data-en="Expected">Beklenen</th><th scope="col" data-en="Mean deviation">Ortalama sapma</th></tr></thead><tbody id="dams"></tbody></table>
+    </div>
+  </section>
+
+  <section id="long-range">
+    <h2 data-en="90-day forecast and scenarios">90 günlük tahmin ve senaryolar</h2>
+    <div class="muted" data-en="The first days use the weather forecast and the rest uses the weather of past years. Uncertainty grows with time. For the first week, refer to the 7-day forecast; the two forecasts come from different models, so their results may differ.">İlk günler için hava tahmini, sonraki dönem için geçmiş yılların hava verileri kullanılır. Süre uzadıkça belirsizlik artar. İlk hafta için 7 günlük tahmin esas alınmalıdır; iki tahmin farklı modellerle üretildiğinden sonuçlar farklılık gösterebilir.</div>
+    <div class="horizons" id="horizons"></div>
+    <div class="controls">
+      <label><span data-en="Weather taken from">Hava koşulları esas alınan yıl</span>
+        <select id="scenario-year"></select></label>
+      <label><span><span data-en="Rainfall:">Yağış miktarı:</span> <span id="rain-label"></span></span>
+        <input type="range" id="rain-factor"></label>
+    </div>
+    <p id="scenario-result" aria-live="polite"></p>
+    <div class="legend">
+      <span><svg width="22" height="12" aria-hidden="true"><path d="M0 0H22V12H0Z" fill="var(--series)" fill-opacity=".13"/><path d="M1 6H21" stroke="var(--series)" stroke-width="2"/></svg><span data-en="Forecast and forecast interval">Tahmin ve tahmin aralığı</span></span>
+      <span><svg width="22" height="10" aria-hidden="true"><path d="M1 5H21" stroke="var(--scenario)" stroke-width="2"/></svg><span data-en="Scenario">Senaryo</span></span>
+    </div>
+    <div id="long-range-chart" class="chart"><div class="tooltip" hidden></div></div>
+  </section>
+
+  <section>
+    <details>
+      <summary data-en="Model accuracy">Model doğruluğu</summary>
+      <p data-en="Mean absolute deviation in percentage points. The reference column shows the deviation when the level is assumed to stay at the last measurement.">Ortalama mutlak sapma, yüzde puan. Referans sütunu, doluluğun son ölçüme göre değişmediği varsayımının sapmasını gösterir.</p>
+      <div class="scroll full" tabindex="0" role="region" aria-label="Model doğruluğu tablosu" data-label-en="Model accuracy table">
+        <table class="compact"><thead><tr><th scope="col" data-en="Forecast length and period">Tahmin süresi ve dönem</th><th scope="col" data-en="Model">Model</th><th scope="col" data-en="Reference">Referans</th></tr></thead><tbody id="errors"></tbody></table>
+      </div>
+      <p class="muted" id="long-range-note"></p>
+    </details>
+  </section>
+
+  <section>
+    <details>
+      <summary data-en="Daily data">Günlük veriler</summary>
+      <p class="muted" data-en="Forecasts with a record time were recorded before the measurement was published. The others were calculated afterwards, using only measurements from before the day in question.">Kayıt zamanı bulunan tahminler, ölçüm açıklanmadan önce kaydedilmiştir. Diğer tahminler, yalnızca ilgili günden önceki ölçümler kullanılarak sonradan hesaplanmıştır.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Günlük veriler tablosu" data-label-en="Daily data table">
+        <table class="compact"><thead><tr><th scope="col" data-en="Date">Tarih</th><th scope="col" data-en="Forecast">Tahmin</th><th scope="col" data-en="Measured">Ölçülen</th><th scope="col" data-en="Deviation">Sapma</th><th scope="col" data-en="Recorded">Kayıt zamanı</th></tr></thead><tbody id="days"></tbody></table>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <details>
+      <summary data-en="Water use by district">İlçelere göre su tüketimi</summary>
+      <div class="head">
+        <p class="muted" data-en="Use per person is the 2021-2023 average. Growth rates cover 2016-2023.">Kişi başı tüketim 2021-2023 ortalamasıdır. Artış oranları 2016-2023 dönemini kapsar.</p>
+        <label class="muted district-filter"><span data-en="Group">Grup</span> <select id="district-group"></select></label>
+      </div>
+      <div class="scroll" id="district-box" tabindex="0" role="region" aria-label="İlçe tablosu" data-label-en="District table">
+        <table class="compact"><thead><tr id="district-header"></tr></thead><tbody id="districts"></tbody></table>
+      </div>
+      <p class="muted" data-en="Use per person is total use divided by the registered population. Businesses, tourism and summer homes can raise it. The coverage of district records changes over the years, so growth rates are adjusted to the city total and are approximate.">Kişi başı tüketim, toplam tüketimin kayıtlı nüfusa bölünmesiyle hesaplanır. İş yerleri, turizm ve yazlık konutlar bu değeri yükseltebilir. İlçe kayıtlarının kapsamı yıllara göre değiştiğinden artış oranları şehir toplamına göre düzeltilmiştir ve yaklaşık değerlerdir.</p>
+    </details>
+  </section>
+
+  <section>
+    <details>
+      <summary data-en="Method">Yöntem</summary>
+      <p data-en="The latest measurement and weather data are fetched when the page opens, and the forecasts are calculated in the browser. While the page stays open, it checks for a new measurement every half hour.">Son ölçüm ve hava verileri sayfa açıldığında alınır, tahminler tarayıcıda hesaplanır. Sayfa açık kaldığı sürece yeni ölçüm yarım saatte bir denetlenir.</p>
+      <p><span data-en="The daily forecast is based on the levels of previous days, rainfall, evaporation and the season. When a measurement is late, the calculation continues day by day from the last one.">Günlük tahmin; önceki günlerin doluluk oranlarına, yağışa, buharlaşmaya ve mevsime dayanır. Ölçüm geciktiğinde hesaplama son ölçümden başlayarak gün gün sürdürülür.</span> <span id="trained-until"></span></p>
+      <p data-en="The forecast interval is set to cover 80% of the measured values. The interval for the next day is updated from the deviations in the last 30 measurements.">Tahmin aralığı, ölçülen değerlerin %80'ini kapsayacak biçimde belirlenir. Ertesi günün aralığı, son 30 ölçümdeki sapmalara göre güncellenir.</p>
+      <p data-en="The 7-day forecast uses weather forecasts from Open-Meteo. Values may change as the weather forecast is updated.">7 günlük tahminde Open-Meteo hava tahminleri kullanılır. Hava tahmini güncellendikçe değerler değişebilir.</p>
+      <p data-en="The reservoir forecasts come from a separate model trained on data from the ten reservoirs. Each reservoir uses the rainfall of the nearest weather point.">Baraj tahminleri, on barajın verileriyle eğitilen ayrı bir modelle üretilir. Her baraj için en yakın noktanın yağış verisi kullanılır.</p>
+      <p data-en="Comparisons use the forecasts recorded in advance. For days without a record, the first forecast stored in the browser is used, or else one calculated only from earlier measurements.">Karşılaştırmalarda önceden kaydedilen tahminler esas alınır. Kayıt bulunmayan günlerde tarayıcıda saklanan ilk tahmin, o da yoksa yalnızca önceki ölçümlerle hesaplanan tahmin kullanılır.</p>
+      <p data-en="Deviation grows in heavy rain. On 15 October 2026 the level rose by 7.1 points in one day, while the model forecast a rise of 1.5 points.">Şiddetli yağışlarda sapma artar. 15 Ekim 2026'da doluluk bir günde 7,1 puan yükselmiş, model 1,5 puanlık artış öngörmüştür.</p>
+      <p data-en="The scenarios are calculated with a separate water balance model, so they can differ from the 90-day forecast.">Senaryolar ayrı bir su dengesi modeliyle hesaplanır, bu nedenle 90 günlük tahminden farklı sonuç verebilir.</p>
+    </details>
+  </section>
+
+  <p class="muted"><span data-en="This page is not an official service of İSKİ, the Istanbul water authority. Levels:">Bu sayfa İSKİ'nin resmî bir hizmeti değildir. Doluluk:</span>
+    <a href="https://www.dolulukorani.com/veri">dolulukorani.com</a>
+    <span data-en="(compiled from official data, CC BY 4.0). Training data:">(resmi kurum verilerinden derlenmiştir, CC BY 4.0). Eğitim verisi:</span>
+    <a href="https://data.ibb.gov.tr/" data-en="İBB Open Data Portal">İBB Açık Veri Portalı</a><span data-en=", İSKİ; contains public sector information licensed under Attribution 4.0 International (CC BY 4.0).">, İSKİ; Atıf 4.0 Uluslararası (CC BY 4.0) kapsamında lisanslanan kamu sektörü bilgilerini içerir. Hava:</span>
+    <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0).</p>
+</main>
+
+<script src="texts.js"></script>
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script src="forecast.js"></script>
+<script src="live.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "daily": {
+    "retrained_monthly": {
+      "forecasts": 139,
+      "fixed": 0.2326,
+      "retrained": 0.2266
+    },
+    "last_30_days": {
+      "forecasts": 30,
+      "fixed": 0.41,
+      "retrained": 0.4193
+    },
+    "used": "retrained",
+    "days_since_2026": 143,
+    "trained_until": "2026-12-19"
+  },
+  "dams": {
+    "retrained_monthly": {
+      "forecasts": 1387,
+      "fixed": 0.5467,
+      "retrained": 0.5457
+    },
+    "last_30_days": {
+      "forecasts": 300,
+      "fixed": 1.0019,
+      "retrained": 1.0124
+    },
+    "used": "retrained",
+    "days_since_2026": 143,
+    "trained_until": "2026-12-19"
+  }
+}

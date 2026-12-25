@@ -1,0 +1,39 @@
+{
+  "daily": {
+    "importance": {
+      "Current level": 0.005,
+      "Evaporation, temperature": 0.018,
+      "Rain so far": 0.083,
+      "Recent changes": 0.195,
+      "Season": 0.012,
+      "Snow so far": 0.013
+    }
+  },
+  "long_range": {
+    "importance": {
+      "Current level": 1.802,
+      "Days ahead": 0.843,
+      "Future evaporation": 3.618,
+      "Future rain": 6.291,
+      "Rain so far": 0.397,
+      "Recent changes": 2.865,
+      "Season": 5.174
+    }
+  },
+  "largest_miss_since_2026": {
+    "date": "2026-10-15",
+    "actual_change": 7.1,
+    "forecast_change": 1.47,
+    "base": -0.03,
+    "rain_day_before_mm": 67.1,
+    "rain_same_day_mm": 18.4,
+    "contributions": {
+      "Current level": 0.02,
+      "Evaporation, temperature": 0.03,
+      "Rain so far": 1.39,
+      "Recent changes": 0.11,
+      "Season": -0.04,
+      "Snow so far": -0.01
+    }
+  }
+}

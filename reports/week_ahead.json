@@ -1,0 +1,183 @@
+{
+  "scale": {
+    "1": 2.252,
+    "2": 1.546,
+    "3": 1.323,
+    "4": 1.25,
+    "5": 1.126,
+    "6": 1.18,
+    "7": 1.13
+  },
+  "dsi_2024_2025": {
+    "1": {
+      "days": 224,
+      "model": 0.19,
+      "average_weather": 0.19,
+      "known_weather": 0.19,
+      "unchanged": 0.33,
+      "coverage_pct": 79.9
+    },
+    "2": {
+      "days": 168,
+      "model": 0.26,
+      "average_weather": 0.27,
+      "known_weather": 0.26,
+      "unchanged": 0.59,
+      "coverage_pct": 79.8
+    },
+    "3": {
+      "days": 168,
+      "model": 0.3,
+      "average_weather": 0.33,
+      "known_weather": 0.32,
+      "unchanged": 0.82,
+      "coverage_pct": 79.8
+    },
+    "4": {
+      "days": 166,
+      "model": 0.37,
+      "average_weather": 0.42,
+      "known_weather": 0.39,
+      "unchanged": 1.18,
+      "coverage_pct": 79.5
+    },
+    "5": {
+      "days": 166,
+      "model": 0.4,
+      "average_weather": 0.46,
+      "known_weather": 0.4,
+      "unchanged": 1.4,
+      "coverage_pct": 79.5
+    },
+    "6": {
+      "days": 218,
+      "model": 0.49,
+      "average_weather": 0.57,
+      "known_weather": 0.49,
+      "unchanged": 1.66,
+      "coverage_pct": 79.8
+    },
+    "7": {
+      "days": 145,
+      "model": 0.52,
+      "average_weather": 0.63,
+      "known_weather": 0.5,
+      "unchanged": 2.03,
+      "coverage_pct": 80.0
+    }
+  },
+  "since_2026": {
+    "1": {
+      "days": 155,
+      "model": 0.23,
+      "average_weather": 0.23,
+      "known_weather": 0.22,
+      "unchanged": 0.43,
+      "coverage_pct": 93.5
+    },
+    "2": {
+      "days": 147,
+      "model": 0.44,
+      "average_weather": 0.5,
+      "known_weather": 0.42,
+      "unchanged": 0.84,
+      "coverage_pct": 90.5
+    },
+    "3": {
+      "days": 145,
+      "model": 0.57,
+      "average_weather": 0.7,
+      "known_weather": 0.54,
+      "unchanged": 1.19,
+      "coverage_pct": 89.0
+    },
+    "4": {
+      "days": 143,
+      "model": 0.75,
+      "average_weather": 0.97,
+      "known_weather": 0.73,
+      "unchanged": 1.64,
+      "coverage_pct": 88.1
+    },
+    "5": {
+      "days": 140,
+      "model": 1.01,
+      "average_weather": 1.23,
+      "known_weather": 0.92,
+      "unchanged": 2.06,
+      "coverage_pct": 84.3
+    },
+    "6": {
+      "days": 141,
+      "model": 1.21,
+      "average_weather": 1.5,
+      "known_weather": 1.12,
+      "unchanged": 2.44,
+      "coverage_pct": 86.5
+    },
+    "7": {
+      "days": 139,
+      "model": 1.34,
+      "average_weather": 1.66,
+      "known_weather": 1.18,
+      "unchanged": 2.76,
+      "coverage_pct": 86.3
+    }
+  },
+  "long_range": {
+    "dsi_2024_2025": {
+      "10": {
+        "days": 148,
+        "past_years": 1.41,
+        "forecast": 1.3
+      },
+      "20": {
+        "days": 184,
+        "past_years": 1.77,
+        "forecast": 1.73
+      },
+      "30": {
+        "days": 130,
+        "past_years": 2.38,
+        "forecast": 2.38
+      },
+      "60": {
+        "days": 108,
+        "past_years": 3.86,
+        "forecast": 3.79
+      },
+      "90": {
+        "days": 110,
+        "past_years": 5.09,
+        "forecast": 4.93
+      }
+    },
+    "since_2026": {
+      "10": {
+        "days": 126,
+        "past_years": 2.72,
+        "forecast": 2.4
+      },
+      "20": {
+        "days": 121,
+        "past_years": 4.43,
+        "forecast": 4.09
+      },
+      "30": {
+        "days": 108,
+        "past_years": 6.57,
+        "forecast": 5.55
+      },
+      "60": {
+        "days": 92,
+        "past_years": 16.63,
+        "forecast": 15.49
+      },
+      "90": {
+        "days": 71,
+        "past_years": 26.7,
+        "forecast": 27.04
+      }
+    }
+  }
+}

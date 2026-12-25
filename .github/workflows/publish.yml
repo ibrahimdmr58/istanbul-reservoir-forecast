@@ -1,0 +1,31 @@
+name: Publish the page
+# Copies demo/ to a Hugging Face Space. Needs the repository variable HF_SPACE (user/space) and the
+# secret HF_TOKEN (a token with write access); without the variable it does nothing. A Space that does
+# not exist yet is created as private; the visibility of an existing one is left alone.
+on:
+  push:
+    branches: [main]
+    paths: ["demo/**"]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  huggingface:
+    if: vars.HF_SPACE != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main  # includes the commit of the job that called this one
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install "huggingface_hub>=1"
+      - run: hf upload "$HF_SPACE" demo . --repo-type space --private --delete "*" --commit-message "Update the page"
+        env:
+          HF_SPACE: ${{ vars.HF_SPACE }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}

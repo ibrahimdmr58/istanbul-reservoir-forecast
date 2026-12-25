@@ -1,0 +1,94 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f5f7f9, #111315); --surface: light-dark(#ffffff, #191919);
+  --text: light-dark(#191919, #efefef); --muted: light-dark(#5c6166, #a3a6a9);
+  --line: light-dark(#e3e6e9, #303336); --series: light-dark(#257de0, #338ced);
+  --scenario: light-dark(#f47230, #e76624); --actual: light-dark(#4a4f55, #c3c6c9);
+}
+/* Chosen with the button; otherwise the setting of the device applies. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text);
+  font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 40px 16px 56px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+h1 { font-size: 1.25rem; font-weight: 600; margin: 0; }
+.settings { display: flex; gap: 6px; flex: none; }
+.settings button { font: inherit; font-size: .9rem; font-weight: 600; color: var(--text); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; width: 42px; height: 38px; padding: 0; cursor: pointer;
+  display: grid; place-items: center; }
+.settings button:hover { border-color: var(--muted); }
+.settings svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.settings svg[hidden] { display: none; }
+h2 { font-size: 1.1rem; font-weight: 600; margin: 0 0 4px; }
+p { margin: 0 0 12px; max-width: 68ch; }
+section > p:last-child { margin-bottom: 0; }
+.muted { color: var(--muted); font-size: .92rem; }
+#long-range-note { margin-top: 12px; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 24px; margin-bottom: 16px; }
+.status { margin: 0 0 16px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.pair section { margin: 0; }
+.pair h2 { font-size: 1rem; }
+.big { font-size: clamp(2.9rem, 9vw, 4.4rem); font-weight: 600; line-height: 1.05;
+  letter-spacing: -.02em; margin: 4px 0 8px; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: start; }
+.range { display: flex; gap: 4px; }
+.range button { font: inherit; font-size: .9rem; color: var(--muted); background: none;
+  border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+.range button[aria-pressed="true"] { color: var(--text); border-color: var(--muted); font-weight: 600; }
+button:focus-visible, svg:focus-visible, summary:focus-visible, .scroll:focus-visible {
+  outline: 2px solid var(--series); outline-offset: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 12px 0 4px;
+  font-size: .9rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: 320px; touch-action: pan-y; }
+.chart text { fill: var(--muted); font-size: 12px; }
+.tooltip { position: absolute; top: 0; pointer-events: none; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; font-size: .86rem;
+  box-shadow: 0 4px 14px rgb(0 0 0 / .12); min-width: 165px; }
+.tooltip[hidden] { display: none; }
+.tooltip b { font-weight: 600; } .tooltip div { display: flex; justify-content: space-between; gap: 14px; }
+.horizons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0 20px; }
+#record:empty { display: none; }
+#record { margin-bottom: 0; }
+.horizons > div { border-top: 1px solid var(--line); padding-top: 10px; }
+.horizons b { display: block; font-size: 1.9rem; font-weight: 600; line-height: 1.25; }
+.controls { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: end; margin: 20px 0 8px;
+  padding-top: 18px; border-top: 1px solid var(--line); }
+.controls label { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 100%; gap: 5px; font-size: .92rem; color: var(--muted); }
+.controls select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px 10px; min-height: 38px; max-width: 100%; }
+.controls select { width: 100%; }
+.controls input { width: 230px; max-width: 100%; height: 38px; margin: 0; accent-color: var(--scenario); }
+select:focus-visible, input:focus-visible { outline: 2px solid var(--series); outline-offset: 2px; }
+.sort { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+.sort:hover, th[aria-sort] .sort { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+#district-box { max-height: 460px; overflow: auto; margin-top: 14px; }
+#district-box thead th { position: sticky; top: 0; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 10px; text-align: right; border-top: 1px solid var(--line); white-space: nowrap; }
+thead th { border-top: 0; color: var(--muted); font-weight: 400; font-size: .9rem; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+tbody th { font-weight: 400; }
+.scroll { overflow-x: auto; }
+.compact th { white-space: normal; }
+summary { cursor: pointer; font-weight: 600; }
+details .scroll:not(.full) { max-height: 380px; overflow: auto; margin-top: 12px; }
+a { color: inherit; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  main { padding-top: 24px; } section { padding: 18px 16px; }
+  .pair { grid-template-columns: 1fr; }
+  .horizons { gap: 10px; } .horizons b { font-size: 1.35rem; } .horizons .muted { font-size: .82rem; }
+}
+.district-filter select { font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; max-width: 100%; }
+details > :nth-child(2) { margin-top: 14px; }
+#dams-box, #week-box { margin-top: 10px; }
+@media (max-width: 600px) {
+  #dams-box :is(th, td):last-child { display: none; }
+  :is(#dams-box, #week-box) :is(th, td) { padding-left: 4px; padding-right: 4px; }
+}

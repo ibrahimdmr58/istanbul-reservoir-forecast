@@ -1,0 +1,39 @@
+name: Daily forecast
+# Records tomorrow's forecast before the value is published. The first run usually does the work;
+# the later ones only act if it failed or the measurement came late. All are before 08:00 in Istanbul.
+on:
+  schedule:
+    - cron: "40 18,22 * * *"  # 21:40 and 01:40 in Istanbul
+    - cron: "40 2 * * *"      # 05:40 in Istanbul
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e .
+      - run: reservoir-forecast record
+      - id: commit
+        run: bash .github/commit.sh "Record the forecast" data/live demo/data.js
+
+  publish:
+    needs: record
+    if: needs.record.outputs.changed == 'true'
+    uses: ./.github/workflows/publish.yml
+    secrets: inherit

@@ -1,0 +1,43 @@
+{
+  "silhouette": {
+    "2": 0.464,
+    "3": 0.473,
+    "4": 0.429,
+    "5": 0.407,
+    "6": 0.414
+  },
+  "groups": {
+    "1": {
+      "districts": 20,
+      "population": 9874470.0,
+      "litres_per_person_day": 138.3,
+      "consumption_growth_pct": 6.65,
+      "population_growth_pct": 1.45,
+      "summer_winter_ratio": 1.12
+    },
+    "2": {
+      "districts": 10,
+      "population": 3897847.0,
+      "litres_per_person_day": 162.85,
+      "consumption_growth_pct": 43.35,
+      "population_growth_pct": 27.55,
+      "summer_winter_ratio": 1.32
+    },
+    "3": {
+      "districts": 7,
+      "population": 1818745.0,
+      "litres_per_person_day": 194.4,
+      "consumption_growth_pct": 14.8,
+      "population_growth_pct": -3.0,
+      "summer_winter_ratio": 1.17
+    },
+    "4": {
+      "districts": 2,
+      "population": 64862.0,
+      "litres_per_person_day": 243.25,
+      "consumption_growth_pct": 14.8,
+      "population_growth_pct": 27.3,
+      "summer_winter_ratio": 2.83
+    }
+  }
+}

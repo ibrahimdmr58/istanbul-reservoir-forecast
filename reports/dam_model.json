@@ -1,0 +1,192 @@
+{
+  "selection_2014_2018": {
+    "separate": {
+      "omerli": {
+        "model": 0.176,
+        "unchanged": 0.338
+      },
+      "darlik": {
+        "model": 0.138,
+        "unchanged": 0.323
+      },
+      "elmali": {
+        "model": 0.366,
+        "unchanged": 0.419
+      },
+      "terkos": {
+        "model": 0.248,
+        "unchanged": 0.37
+      },
+      "alibey": {
+        "model": 0.229,
+        "unchanged": 0.358
+      },
+      "buyukcekmece": {
+        "model": 0.213,
+        "unchanged": 0.326
+      },
+      "sazlidere": {
+        "model": 0.148,
+        "unchanged": 0.221
+      },
+      "istrancalar": {
+        "model": 1.178,
+        "unchanged": 1.635
+      },
+      "kazandere": {
+        "model": 0.367,
+        "unchanged": 0.534
+      },
+      "pabucdere": {
+        "model": 0.418,
+        "unchanged": 0.56
+      },
+      "total_from_dams": {
+        "model": 0.126,
+        "unchanged": 0.294,
+        "days": 1826
+      }
+    },
+    "pooled": {
+      "omerli": {
+        "model": 0.176,
+        "unchanged": 0.338
+      },
+      "darlik": {
+        "model": 0.141,
+        "unchanged": 0.323
+      },
+      "elmali": {
+        "model": 0.352,
+        "unchanged": 0.419
+      },
+      "terkos": {
+        "model": 0.243,
+        "unchanged": 0.37
+      },
+      "alibey": {
+        "model": 0.233,
+        "unchanged": 0.358
+      },
+      "buyukcekmece": {
+        "model": 0.216,
+        "unchanged": 0.326
+      },
+      "sazlidere": {
+        "model": 0.152,
+        "unchanged": 0.221
+      },
+      "istrancalar": {
+        "model": 1.26,
+        "unchanged": 1.635
+      },
+      "kazandere": {
+        "model": 0.365,
+        "unchanged": 0.534
+      },
+      "pabucdere": {
+        "model": 0.418,
+        "unchanged": 0.56
+      },
+      "total_from_dams": {
+        "model": 0.127,
+        "unchanged": 0.294,
+        "days": 1826
+      }
+    }
+  },
+  "test_2019_2024": {
+    "omerli": {
+      "model": 0.156,
+      "unchanged": 0.366
+    },
+    "darlik": {
+      "model": 0.117,
+      "unchanged": 0.325
+    },
+    "elmali": {
+      "model": 0.365,
+      "unchanged": 0.497
+    },
+    "terkos": {
+      "model": 0.154,
+      "unchanged": 0.295
+    },
+    "alibey": {
+      "model": 0.196,
+      "unchanged": 0.335
+    },
+    "buyukcekmece": {
+      "model": 0.167,
+      "unchanged": 0.28
+    },
+    "sazlidere": {
+      "model": 0.133,
+      "unchanged": 0.229
+    },
+    "istrancalar": {
+      "model": 1.326,
+      "unchanged": 1.77
+    },
+    "kazandere": {
+      "model": 0.396,
+      "unchanged": 0.546
+    },
+    "pabucdere": {
+      "model": 0.316,
+      "unchanged": 0.476
+    },
+    "total_from_dams": {
+      "model": 0.096,
+      "unchanged": 0.283,
+      "days": 1876
+    }
+  },
+  "since_2026": {
+    "omerli": {
+      "model": 0.34,
+      "unchanged": 0.643
+    },
+    "darlik": {
+      "model": 0.27,
+      "unchanged": 0.487
+    },
+    "elmali": {
+      "model": 1.15,
+      "unchanged": 1.324
+    },
+    "terkos": {
+      "model": 0.205,
+      "unchanged": 0.374
+    },
+    "alibey": {
+      "model": 0.572,
+      "unchanged": 0.823
+    },
+    "buyukcekmece": {
+      "model": 0.197,
+      "unchanged": 0.389
+    },
+    "sazlidere": {
+      "model": 0.174,
+      "unchanged": 0.348
+    },
+    "istrancalar": {
+      "model": 1.939,
+      "unchanged": 2.472
+    },
+    "kazandere": {
+      "model": 0.349,
+      "unchanged": 0.57
+    },
+    "pabucdere": {
+      "model": 0.204,
+      "unchanged": 0.419
+    },
+    "total_from_dams": {
+      "model": 0.191,
+      "unchanged": 0.423,
+      "days": 140
+    }
+  }
+}

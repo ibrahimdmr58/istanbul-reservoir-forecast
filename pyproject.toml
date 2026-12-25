@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "istanbul-reservoir-forecast"
+version = "0.1.0"
+description = "Forecasting Istanbul's reservoir occupancy from open data"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+  "joblib==1.6.0",
+  "lightgbm==4.7.0",
+  "matplotlib==3.11.2",
+  "pandas==3.1.2",
+  "requests==2.34.2",
+  "scikit-learn==1.10.0",
+  "scipy==1.18.1",
+  "shap==0.54.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff"]
+lstm = ["torch"]
+
+[project.scripts]
+reservoir-forecast = "reservoir_forecast.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I", "UP", "SIM"]

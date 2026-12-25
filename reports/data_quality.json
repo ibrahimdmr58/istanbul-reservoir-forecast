@@ -1,0 +1,14 @@
+{
+  "days_are_unique_and_continuous": true,
+  "no_missing_day_in_ibb_period": true,
+  "source_gap_is_left_empty": true,
+  "occupancy_is_a_percentage": true,
+  "daily_change_is_plausible": true,
+  "total_matches_published_total": true,
+  "daily_and_monthly_supply_agree": true,
+  "weather_is_complete": true,
+  "every_year_has_39_districts": true,
+  "population_matches_every_district": true,
+  "district_sum_is_close_to_city_total": true,
+  "known_errors_are_flagged": true
+}
