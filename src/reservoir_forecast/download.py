@@ -18,7 +18,7 @@ def get_json(url, **params):
     retry = Retry(total=4, backoff_factor=3, status_forcelist=(429, 500, 502, 503, 504))
     with requests.Session() as session:
         session.mount("https://", HTTPAdapter(max_retries=retry))
-        response = session.get(url, params=params, timeout=120)
+        response = session.get(url, params=params, timeout=(10, 120))
     response.raise_for_status()
     return response.json()
 
@@ -117,7 +117,14 @@ def download_dams():
 
 
 def download_ibb(resource_id, filename):
-    result = get_json(c.IBB_API, resource_id=resource_id, limit=5000)["result"]
+    """Yearly reference data. The IBB portal does not answer every network, GitHub's servers among
+    them, and no forecast depends on these files, so an earlier copy is kept if there is one."""
+    try:
+        result = get_json(c.IBB_API, resource_id=resource_id, limit=5000)["result"]
+    except (requests.ConnectionError, requests.Timeout):
+        if not (c.RAW / filename).exists():
+            raise
+        return f"{filename}: the IBB portal did not answer, the saved file is kept"
     table = pd.DataFrame(result["records"])
     if len(table) != result["total"]:
         raise RuntimeError(f"{filename}: got {len(table)} of {result['total']} rows")

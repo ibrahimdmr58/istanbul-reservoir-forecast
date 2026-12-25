@@ -19,7 +19,7 @@ Attribution required by the licence: "Atıf 4.0 Uluslararası (CC BY 4.0) kapsam
 | 1991 Yılından İtibaren İstanbul Yıllık Su.csv | [link](https://data.ibb.gov.tr/dataset/istanbul-yillik-su-tuketimi-verileri) | Yearly use |
 | İlçe Bazında Su Tüketim Miktarı (3 files) | [link](https://data.ibb.gov.tr/dataset/ilce-bazinda-su-tuketim-miktari) | Use by district |
 | İstanbul Barajları Maksimum Biriktirme Hacimleri.csv | [link](https://data.ibb.gov.tr/dataset/istanbul-barajlari-maksimum-biriktirme-hacimleri) | Weights for the mean |
-| ibb_population.csv | [link](https://data.ibb.gov.tr/dataset/nufus-bilgileri) | Population by district |
+| ibb_population.csv | [link](https://data.ibb.gov.tr/dataset/nufus-bilgileri) | Population by district; used only for water use per person |
 | ibb_melen_yesilcay_yearly.csv | [link](https://data.ibb.gov.tr/dataset/melen-ve-yesilcay-regulatorlerinden-alinan-su-miktarlari) | Downloaded, not used; yearly only |
 
 The weather points were placed with the [reservoir locations](https://data.ibb.gov.tr/dataset/istanbul-barajlari-konum-bilgileri).

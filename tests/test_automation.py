@@ -2,10 +2,11 @@
 import numpy as np
 import pandas as pd
 import pytest
+import requests
 
 from reservoir_forecast import config as c
+from reservoir_forecast import download, long_range
 from reservoir_forecast import live_models as lm
-from reservoir_forecast import long_range
 from reservoir_forecast.download import merge_days
 
 
@@ -81,3 +82,18 @@ def test_each_year_uses_only_the_weather_of_earlier_years(daily, long_range_pack
     together = long_range.live_forecast(long_range_package, x.loc[days], weather, 30)
     alone = pd.concat([long_range.live_forecast(long_range_package, x.loc[[day]], weather, 30) for day in days])
     pd.testing.assert_frame_equal(together, alone)
+
+
+def test_unreachable_ibb_portal_keeps_the_saved_file(tmp_path, monkeypatch):
+    def no_answer(*args, **params):
+        raise requests.ConnectTimeout("no answer")
+
+    monkeypatch.setattr(c, "RAW", tmp_path)
+    monkeypatch.setattr(download, "get_json", no_answer)
+    with pytest.raises(requests.ConnectTimeout):  # nothing to fall back on
+        download.download_ibb("id", "population.csv")
+    (tmp_path / "population.csv").write_text("saved", encoding="utf-8")
+    assert "saved file is kept" in download.download_ibb("id", "population.csv")
+    assert (tmp_path / "population.csv").read_text(encoding="utf-8") == "saved"
+    with pytest.raises(requests.ConnectTimeout):  # the measurements themselves must never fail silently
+        download.download_occupancy()

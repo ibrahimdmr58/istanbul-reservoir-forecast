@@ -54,6 +54,7 @@ Three GitHub Actions workflows keep the project up to date without anyone runnin
 | [`publish.yml`](.github/workflows/publish.yml) | After each of these | Copies the page to a Hugging Face Space |
 
 A retrained model is used only if it is not clearly worse than the fixed one on the last 30 measured days, and nothing is published if a data check or a test fails.
+The IBB portal does not answer GitHub's servers, so the yearly population file is only updated when the pipeline runs on another computer; no forecast uses it.
 On the days since June 2026, retraining every month would have lowered the next-day error from 0.231 to 0.224.
 
 To publish the page, set the repository variable `HF_SPACE` (`user/space`) and the secret `HF_TOKEN` (a token with write access). The first run creates the Space as private.
