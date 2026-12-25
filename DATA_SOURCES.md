@@ -15,12 +15,10 @@ Attribution required by the licence: "Atıf 4.0 Uluslararası (CC BY 4.0) kapsam
 | Baraj Doluluk Oranı.csv | [link](https://data.ibb.gov.tr/dataset/istanbul-dam-occupany-rates-data) | Cross-check; value of 25 December 2007 |
 | İstanbul Barajlarına Düşen Yağış Ve Günlük.csv | [link](https://data.ibb.gov.tr/dataset/istanbul-barajlarina-dusen-gunluk-toplam-yagis-miktari) | Rain at the reservoirs and daily use, 2011 - February 2024 |
 | İstanbul'a Verilen Temiz Su Miktarları.csv | [link](https://data.ibb.gov.tr/dataset/istanbul-a-verilen-temiz-su-miktarlari) | Monthly supply |
-| İstanbul Bölgelere Verilen Su Miktarları.csv | [link](https://data.ibb.gov.tr/dataset/istanbul-bolgelere-verilen-temiz-su-miktarlari) | Not used; identical to the file above |
 | 1991 Yılından İtibaren İstanbul Yıllık Su.csv | [link](https://data.ibb.gov.tr/dataset/istanbul-yillik-su-tuketimi-verileri) | Yearly use |
 | İlçe Bazında Su Tüketim Miktarı (3 files) | [link](https://data.ibb.gov.tr/dataset/ilce-bazinda-su-tuketim-miktari) | Use by district |
 | İstanbul Barajları Maksimum Biriktirme Hacimleri.csv | [link](https://data.ibb.gov.tr/dataset/istanbul-barajlari-maksimum-biriktirme-hacimleri) | Weights for the mean |
 | ibb_population.csv | [link](https://data.ibb.gov.tr/dataset/nufus-bilgileri) | Population by district; used only for water use per person |
-| ibb_melen_yesilcay_yearly.csv | [link](https://data.ibb.gov.tr/dataset/melen-ve-yesilcay-regulatorlerinden-alinan-su-miktarlari) | Downloaded, not used; yearly only |
 
 The weather points were placed with the [reservoir locations](https://data.ibb.gov.tr/dataset/istanbul-barajlari-konum-bilgileri).
 
@@ -52,7 +50,7 @@ It is not an official source; the original data belongs to ISKI. Past values hav
 | District borders were different before 2009 | Marked `old_boundary` |
 | Extreme years in some districts | Kept, marked `suspicious` |
 
-# Open questions
+# Known limits
 
 - Alibey shows 0% on 210 days between 2000 and 2008. The days are consecutive and mostly in droughts, so they were accepted as real, but this is not verified.
 - No daily ISKI series was found for 20 February 2024 - 15 April 2026, so those days are empty in the main table. The DSI series for the same period is used only for testing: it is 0.2 points lower on average and lacks January-April and many weekends.

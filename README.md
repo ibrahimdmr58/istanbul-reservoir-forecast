@@ -5,6 +5,8 @@
 Forecasts how full Istanbul's reservoirs will be tomorrow, in the coming week and in 30 to 90 days, using 25 years of open data.
 A web page compares each day's forecast with the value that is published afterwards.
 
+![Daily occupancy of Istanbul's reservoirs, 2000-2026](reports/figures/occupancy_history.png)
+
 ![Next-day forecasts and measured values](reports/figures/daily_recent.png)
 
 ## Results
@@ -24,6 +26,8 @@ The numbers in this text are from 24 December 2026; `reports/` and the figures a
 The 60 and 90-day forecasts failed in 2026: the autumn was the wettest since 2000 and the model did not see it coming.
 The [model card](MODEL_CARD.md) explains this and the other limits.
 
+![Long-range error of the model and of two simple rules](reports/figures/long_range_error.png)
+
 The coming week uses a real weather forecast. In 2026 its error at 7 days was 1.3 points, against 1.7 with average weather and 2.8 for "unchanged":
 
 ![Error by days ahead](reports/figures/week_ahead.png)
@@ -40,8 +44,8 @@ The page fetches the latest measurement and weather, then runs the models in the
 - If today's measurement is published, it shows that value, the forecast for today and the expected value for tomorrow.
 - If not, it shows the last measurement, its forecast and the expected value for today.
 - "Forecast performance" compares the forecasts that were recorded in advance with the values published later.
-- It also shows the coming seven days, the ten reservoirs one by one, a 90-day outlook, "what if" weather scenarios and water use by district. 
-- Two buttons at the top switch between Turkish and English and between the light and dark theme. The texts are in `demo/texts.js` and, for fixed texts, in the `data-en` attributes of `demo/index.html`.
+- It also shows the coming seven days, the ten reservoirs one by one, a 90-day outlook, "what if" weather scenarios and water use by district.
+- Two buttons at the top switch between Turkish and English and between the light and dark theme.
 
 ## Automation
 
@@ -56,8 +60,6 @@ Three GitHub Actions workflows keep the project up to date without anyone runnin
 A retrained model is used only if it is not clearly worse than the fixed one on the last 30 measured days, and nothing is published if a data check or a test fails.
 The IBB portal does not answer GitHub's servers, so the yearly population file is only updated when the pipeline runs on another computer; no forecast uses it.
 On the days since June 2026, retraining every month would have lowered the next-day error from 0.231 to 0.224.
-
-To publish the page, set the repository variable `HF_SPACE` (`user/space`) and the secret `HF_TOKEN` (a token with write access). The first run creates the Space as private.
 
 ## Pipeline
 
@@ -103,8 +105,6 @@ A step runs only if its code or inputs changed. A full run takes two to three mi
 
 ### Docker
 
-Docker Desktop must be running first; otherwise the commands stop with "failed to connect to the docker API".
-
 ```
 docker build -t reservoir-forecast .
 docker run --rm -p 8080:8080 reservoir-forecast
@@ -129,7 +129,7 @@ that recorded forecasts are never changed, and that the browser gives the same f
 | `demo` | The web page; `model.js` and `data.js` are generated |
 | `data/raw` | Source files, unchanged except for the header names of the weather file |
 | `data/processed` | Clean tables: daily series, district use by year and month, supply |
-| `data/live` | Forecasts recorded in advance; do not delete |
+| `data/live` | Forecasts recorded in advance |
 | `reports` | Test results, forecasts and figures |
 | `tests` | Python and browser tests |
 

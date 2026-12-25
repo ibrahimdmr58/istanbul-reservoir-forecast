@@ -118,7 +118,7 @@ def download_dams():
 
 def download_ibb(resource_id, filename):
     """Yearly reference data. The IBB portal does not answer every network, GitHub's servers among
-    them, and no forecast depends on these files, so an earlier copy is kept if there is one."""
+    them, and no forecast depends on this file, so an earlier copy is kept if there is one."""
     try:
         result = get_json(c.IBB_API, resource_id=resource_id, limit=5000)["result"]
     except (requests.ConnectionError, requests.Timeout):
@@ -139,8 +139,7 @@ def main():
         download_occupancy,
         download_dams,
         lambda: download_ibb(c.IBB_POPULATION_ID, c.FILE_POPULATION),
-        lambda: download_ibb(c.IBB_MELEN_ID, c.FILE_MELEN),
     ]
-    with ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(len(jobs)) as pool:
         for future in [pool.submit(job) for job in jobs]:
             print(future.result())

@@ -59,7 +59,6 @@ DAM_API = "https://www.dolulukorani.com/api/v1/dams"
 DAM_API_IDS = {dam: dam for dam in DAMS} | {"pabucdere": "papucdere"}
 IBB_API = "https://data.ibb.gov.tr/api/3/action/datastore_search"
 IBB_POPULATION_ID = "da5a16eb-50a2-4264-88d1-92e4a859a8f7"
-IBB_MELEN_ID = "e715af54-f429-4b02-9508-d42d4cd54b8e"
 
 # Raw IBB files keep the names they have on the portal.
 FILE_DAMS = "İstanbul Barajları Günlük Doluluk Oranları.csv"
@@ -76,7 +75,6 @@ FILE_PAST_FORECASTS = "open_meteo_past_forecasts.csv"
 FILE_OCCUPANCY_HISTORY = "dolulukorani_istanbul_history.json"
 FILE_DAMS_2026 = "dolulukorani_dams_history.json"
 FILE_POPULATION = "ibb_population.csv"
-FILE_MELEN = "ibb_melen_yesilcay_yearly.csv"
 
 LAST_IBB_DAY = pd.Timestamp("2024-02-19")    # the tested models never train on anything later
 FIRST_2026_DAY = pd.Timestamp("2026-04-16")  # start of the dolulukorani.com series

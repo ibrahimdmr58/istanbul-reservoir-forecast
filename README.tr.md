@@ -5,6 +5,8 @@
 25 yıllık açık veriyle İstanbul barajlarının yarınki, önümüzdeki 7 günkü ve 30-90 gün sonraki doluluğunu tahmin eder.
 Web sayfası her günün tahminini, sonradan açıklanan ölçümle karşılaştırır.
 
+![İstanbul barajlarının günlük doluluğu, 2000-2026](reports/figures/occupancy_history.png)
+
 ![Ertesi gün tahmini ve ölçülen değer](reports/figures/daily_recent.png)
 
 ## Sonuçlar
@@ -21,6 +23,8 @@ Ortalama mutlak sapma, yüzde puan; düşük değer daha iyidir. Her yıl, yaln�
 | | Referans (değişim yok) | 0,43 | 11,0 | 20,4 | 20,5 |
 
 2026'da 60 ve 90 günlük tahminler başarısız olmuştur: sonbahar, 2000 yılından bu yana en yağışlı sonbahardır ve model bu artışı öngörememiştir.
+
+![Uzun vadeli tahminin iki basit yöntemle karşılaştırması](reports/figures/long_range_error.png)
 
 ## Demo
 
@@ -45,15 +49,13 @@ Yalnızca kodu ya da girdisi değişen adımlar çalışır; tamamı yaklaşık 
 
 ## Otomatik çalışma
 
-Proje GitHub'a yüklendikten sonra kimsenin komut çalıştırması gerekmez:
+Güncelleme işleri GitHub Actions ile kendiliğinden yürütülür:
 
 - **Her akşam** ertesi günün tahmini, ölçüm açıklanmadan önce kaydedilir.
 - **Her ayın 2'sinde** veriler indirilir, modeller yeni ölçümlerle yeniden eğitilir ve testler çalışır. Yeni model belirgin biçimde kötüyse eskisi kalır.
 - **Her değişiklikten sonra** sayfa Hugging Face'te yenilenir.
 
 ## Docker
-
-Önce Docker Desktop açık olmalı; kapalıysa komutlar "failed to connect to the docker API" hatası verir.
 
 ```powershell
 docker build -t reservoir-forecast .

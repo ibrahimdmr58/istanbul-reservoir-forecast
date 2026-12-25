@@ -38,7 +38,7 @@ RAW_IBB = tuple(c.RAW / f for f in (
     c.FILE_DAMS, c.FILE_TOTAL, c.FILE_RAIN, c.FILE_MONTHLY, c.FILE_YEARLY,
     c.FILE_DISTRICT_OLD, c.FILE_DISTRICT_NEW, c.FILE_DISTRICT_2023))
 RAW_DOWNLOADED = tuple(c.RAW / f for f in (
-    c.FILE_WEATHER, c.FILE_PAST_FORECASTS, c.FILE_OCCUPANCY_HISTORY, c.FILE_DAMS_2026, c.FILE_POPULATION, c.FILE_MELEN))
+    c.FILE_WEATHER, c.FILE_PAST_FORECASTS, c.FILE_OCCUPANCY_HISTORY, c.FILE_DAMS_2026, c.FILE_POPULATION))
 TABLES = tuple(c.PROCESSED / f"{t}.csv" for t in (
     "istanbul_daily", "district_yearly", "district_monthly_2023", "monthly_supply", "yearly_water"))
 DAILY, DISTRICTS, YEARLY = TABLES[0], TABLES[1:3], TABLES[4]
