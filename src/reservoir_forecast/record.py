@@ -1,6 +1,6 @@
 """Record today's measurement and forecasts in a log that is never rewritten.
 
-A scheduled job runs this every evening (.github/workflows/daily.yml); the page works without it.
+A scheduled job runs this several times a day (.github/workflows/daily.yml); the page works without it.
 The log proves that a forecast was made before the value was known:
 - A recorded forecast is never changed.
 - It is recorded before the target day's measurement is published (before 08:00).

@@ -1,10 +1,11 @@
 name: Daily forecast
-# Records tomorrow's forecast before the value is published. The first run usually does the work;
-# the later ones only act if it failed or the measurement came late. All are before 08:00 in Istanbul.
+# Records tomorrow's forecast before the value is published (about 09:15 in Istanbul). GitHub starts
+# scheduled runs late and drops some, so there are several: the first one after today's measurement
+# does the work, the others find it done and stop.
 on:
   schedule:
-    - cron: "40 18,22 * * *"  # 21:40 and 01:40 in Istanbul
-    - cron: "40 2 * * *"      # 05:40 in Istanbul
+    - cron: "23 7,10,13,16,19,22 * * *"  # every three hours from 10:23 to 01:23 in Istanbul
+    - cron: "47 1 * * *"                 # 04:47 in Istanbul
   workflow_dispatch:
 
 permissions:

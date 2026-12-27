@@ -51,8 +51,8 @@ Yalnızca kodu ya da girdisi değişen adımlar çalışır; tamamı yaklaşık 
 
 Güncelleme işleri GitHub Actions ile kendiliğinden yürütülür:
 
-- **Her akşam** ertesi günün tahmini, ölçüm açıklanmadan önce kaydedilir.
-- **Her ayın 2'sinde** veriler indirilir, modeller yeni ölçümlerle yeniden eğitilir ve testler çalışır. Yeni model belirgin biçimde kötüyse eskisi kalır.
+- **Her gün** ertesi günün tahmini, ölçüm açıklanmadan önce kaydedilir.
+- **Her ayın 28'inde** veriler indirilir, modeller yeni ölçümlerle yeniden eğitilir ve testler çalışır. Yeni model belirgin biçimde kötüyse eskisi kalır.
 - **Her değişiklikten sonra** sayfa Hugging Face'te yenilenir.
 
 ## Docker

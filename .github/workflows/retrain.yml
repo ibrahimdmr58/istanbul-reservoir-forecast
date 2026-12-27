@@ -1,9 +1,12 @@
 name: Monthly retraining
 # Downloads the sources, retrains and tests everything. Nothing is published if a data check or a
 # test fails, or if the retrained model is clearly worse (see live_models.py).
+# GitHub may drop a scheduled run, so there are two backups; they stop if a run has succeeded.
 on:
   schedule:
-    - cron: "20 3 2 * *"  # 06:20 in Istanbul on the second day of each month
+    - cron: "17 3 28 * *"   # 06:17 in Istanbul on the 28th of each month
+    - cron: "17 11 28 * *"  # backup, 14:17 on the same day
+    - cron: "17 3 29 * *"   # backup, the next morning (no 29 February in most years)
   workflow_dispatch:
 
 permissions:
@@ -14,7 +17,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      needed: ${{ steps.check.outputs.needed }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          since=$(date -u -d "3 days ago" +%F)
+          finished=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow retrain.yml --event schedule \
+            --status success --created ">=$since" --json databaseId --jq length)
+          echo "Successful scheduled runs since $since: $finished"
+          if [ "$EVENT" = schedule ] && [ "$finished" -gt 0 ]; then needed=false; else needed=true; fi
+          echo "needed=$needed" >> "$GITHUB_OUTPUT"
+
   retrain:
+    needs: check
+    if: needs.check.outputs.needed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     outputs:

@@ -17,7 +17,7 @@ Error by the age of the last measurement. The weather of the days in between is 
 
 **Limits**
 - The error is about three times higher on rainy days. On 15 October 2026 the occupancy rose by 7 points in one day; the model expected a small part of it.
-- The 2026 test uses weather published afterwards. Live errors can be slightly higher; the forecasts recorded every evening will show by how much.
+- The 2026 test uses weather published afterwards. Live errors can be slightly higher; the forecasts recorded every day will show by how much.
 - The interval was too narrow in 2026: it covered 66% instead of 80%. The page now adjusts its width by the errors of the last 30 measured days. That gives 77% in 2026 and 80% in 2019-2024. The idea came after seeing the 2026 result, so 2026 is not a fully independent test of it.
 
 ## Week-ahead forecast (1-7 days)
@@ -66,7 +66,7 @@ Mean absolute error since April 2026:
 ## Monthly retraining
 
 The tests in this card use models trained on data up to 19 February 2024, so that every later day is a real test.
-The page uses models that are retrained on the second day of each month and also learn from the measurements since April 2026.
+The page uses models that are retrained on the 28th of each month and also learn from the measurements since April 2026.
 
 - **Effect, measured month by month since June 2026:** next-day error 0.231 with the fixed model, 0.224 with monthly retraining (138 days). For the reservoirs there is no real difference yet (0.547 and 0.547). In 2019-2024 monthly retraining gave 0.101, a model never retrained after 2018 gave 0.106. The gain is small and, in 2026, not statistically certain.
 - **Check before use:** the retraining is repeated without the last 30 measured days and scored on them. If its error is more than 10% above that of the fixed model, the page keeps the fixed model.
