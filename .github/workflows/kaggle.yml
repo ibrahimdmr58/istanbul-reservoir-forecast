@@ -4,11 +4,11 @@ name: Publish to Kaggle
 on:
   push:
     branches: [main]
-    paths: ["data/processed/**", ".github/kaggle/**"]
+    paths: ["data/processed/**"]
   workflow_run:
     workflows: ["Monthly retraining"]
     types: [completed]
-  workflow_dispatch:
+  workflow_dispatch:  # sends the texts, the cover image and the sources again, not the data
 
 permissions:
   contents: read

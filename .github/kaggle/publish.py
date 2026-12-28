@@ -2,8 +2,8 @@
 
     pip install "kaggle>=2.2" && python .github/kaggle/publish.py [--details]
 
-The first run creates a public dataset, later runs add a version. `--details` also sends the cover
-image, the columns, the sources and the update frequency again; this makes a hidden dataset public.
+The first run creates a public dataset, later runs add a version. With `--details` an existing dataset
+gets no new version, but its texts, cover image and sources are sent again; this makes a hidden dataset public.
 """
 import json
 import shutil
@@ -18,12 +18,22 @@ COVER = "dataset-cover-image.png"
 LICENCE = "Attribution 4.0 International (CC BY 4.0)"  # the same licence as "CC-BY-4.0" in the metadata
 
 
+def columns(tables):
+    """All columns as text, because Kaggle does not store the descriptions of files and columns it is sent."""
+    lines = ["## Columns"]
+    for table in tables:
+        lines += ["", f"**{table['path']}**", "", "| Column | Description |", "|---|---|"]
+        lines += [f"| `{field['name']}` | {field['description']} |" for field in table["schema"]["fields"]]
+    return "\n".join(lines)
+
+
 def build(folder, owner):
     """Write the files to upload and return the name of the dataset."""
     metadata = json.loads((HERE / "dataset-metadata.json").read_text("utf-8"))
     metadata["id"] = metadata["id"].replace("OWNER", owner)
     # The same description as on Hugging Face, without the settings above it.
-    metadata["description"] = (TABLES / "README.md").read_text("utf-8").split("---\n", 2)[2].strip()
+    description = (TABLES / "README.md").read_text("utf-8").split("---\n", 2)[2].strip()
+    metadata["description"] = f"{description}\n\n{columns(metadata['resources'])}"
     for table in metadata["resources"]:
         # Without the byte order mark, which Kaggle would show as part of the first column name.
         text = (TABLES / table["path"]).read_text("utf-8-sig")
@@ -34,7 +44,7 @@ def build(folder, owner):
 
 
 def send_details(api, dataset, folder):
-    """Send what the upload leaves out: the cover image, the columns, the sources and the frequency."""
+    """Send the texts, and what an upload leaves out: the cover image, the sources and the frequency."""
     file = folder / "dataset-metadata.json"
     metadata = json.loads(file.read_text("utf-8"))
     # Kaggle accepts only the short name in an upload and only the full name here.
@@ -64,17 +74,17 @@ def main():
     with tempfile.TemporaryDirectory() as name:
         folder = Path(name)
         dataset = build(folder, owner)
-        new = status(api, dataset) is None
-        if new:
+        if status(api, dataset) is None:
             api.dataset_create_new_cli(str(folder), public=True)
-        else:
-            api.dataset_create_version_cli(str(folder), "Update the data")
-        if new or "--details" in sys.argv:
-            for _ in range(30):
+            for _ in range(30):  # the details are lost if they arrive while the upload is processed
+                time.sleep(10)
                 if status(api, dataset) == "ready":
                     break
-                time.sleep(10)
             send_details(api, dataset, folder)
+        elif "--details" in sys.argv:
+            send_details(api, dataset, folder)
+        else:
+            api.dataset_create_version_cli(str(folder), "Update the data")
 
 
 if __name__ == "__main__":
