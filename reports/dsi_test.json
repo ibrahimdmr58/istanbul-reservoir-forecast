@@ -1,33 +1,33 @@
 {
-  "common_days": 122,
+  "common_days": 123,
   "iski_minus_dsi": 0.23,
   "gap_std": 0.19,
   "1_day": {
-    "days": 224,
+    "days": 226,
     "model": 0.192,
-    "unchanged": 0.329
+    "unchanged": 0.328
   },
   "3_day": {
     "days": 56,
-    "model": 0.268,
+    "model": 0.263,
     "unchanged": 0.718
   },
   "30_day": {
-    "days": 130,
-    "model": 2.38,
-    "unchanged": 8.34,
-    "coverage_pct": 84.6
+    "days": 132,
+    "model": 2.48,
+    "unchanged": 8.25,
+    "coverage_pct": 85.6
   },
   "60_day": {
-    "days": 108,
-    "model": 3.86,
-    "unchanged": 16.96,
-    "coverage_pct": 74.1
+    "days": 110,
+    "model": 3.62,
+    "unchanged": 16.72,
+    "coverage_pct": 76.4
   },
   "90_day": {
     "days": 110,
-    "model": 5.09,
+    "model": 5.26,
     "unchanged": 25.62,
-    "coverage_pct": 70.0
+    "coverage_pct": 67.3
   }
 }

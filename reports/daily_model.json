@@ -3,8 +3,8 @@
   "selection_2014_2018": {
     "ridge": {
       "days": 1826,
-      "mae": 0.155,
-      "mae_rainy": 0.518,
+      "mae": 0.156,
+      "mae_rainy": 0.519,
       "error_p90": 0.335,
       "direction_correct_pct": 87.1
     },
@@ -12,63 +12,63 @@
       "days": 1826,
       "mae": 0.126,
       "mae_rainy": 0.416,
-      "error_p90": 0.243,
+      "error_p90": 0.244,
       "direction_correct_pct": 92.0
     },
     "trees_small_leaves": {
       "days": 1826,
       "mae": 0.126,
-      "mae_rainy": 0.419,
-      "error_p90": 0.241,
+      "mae_rainy": 0.421,
+      "error_p90": 0.24,
       "direction_correct_pct": 91.9
     },
     "trees_by_point": {
       "days": 1826,
       "mae": 0.126,
-      "mae_rainy": 0.42,
-      "error_p90": 0.26,
-      "direction_correct_pct": 91.8
+      "mae_rainy": 0.421,
+      "error_p90": 0.258,
+      "direction_correct_pct": 91.9
     },
     "trees_target_day_rain": {
       "days": 1826,
       "mae": 0.122,
-      "mae_rainy": 0.398,
-      "error_p90": 0.24,
-      "direction_correct_pct": 91.8
+      "mae_rainy": 0.397,
+      "error_p90": 0.236,
+      "direction_correct_pct": 91.9
     }
   },
   "interval_margin": 0.023,
   "since_2026": {
     "unchanged": {
-      "days": 143,
-      "mae": 0.433,
+      "days": 146,
+      "mae": 0.432,
       "mae_rainy": 1.12,
       "error_p90": 0.7,
       "direction_correct_pct": 0.0
     },
     "same_change": {
-      "days": 143,
-      "mae": 0.344,
+      "days": 146,
+      "mae": 0.34,
       "mae_rainy": 0.988,
       "error_p90": 0.8,
-      "direction_correct_pct": 82.9
+      "direction_correct_pct": 83.3
     },
     "model": {
-      "days": 143,
-      "mae": 0.227,
-      "mae_rainy": 0.672,
-      "error_p90": 0.524,
-      "direction_correct_pct": 93.0
+      "days": 146,
+      "mae": 0.223,
+      "mae_rainy": 0.65,
+      "error_p90": 0.556,
+      "direction_correct_pct": 93.2
     },
     "interval": {
       "target_pct": 80,
       "fixed": {
-        "coverage_pct": 65.7,
-        "mean_width": 0.507
+        "coverage_pct": 65.1,
+        "mean_width": 0.497
       },
       "rolling": {
-        "coverage_pct": 76.9,
-        "mean_width": 0.698
+        "coverage_pct": 78.1,
+        "mean_width": 0.688
       }
     }
   },
@@ -91,18 +91,18 @@
       "days": 1876,
       "mae": 0.103,
       "mae_rainy": 0.294,
-      "error_p90": 0.206,
-      "direction_correct_pct": 92.6
+      "error_p90": 0.211,
+      "direction_correct_pct": 92.7
     },
     "interval": {
       "target_pct": 80,
       "fixed": {
-        "coverage_pct": 86.0,
-        "mean_width": 0.374
+        "coverage_pct": 85.7,
+        "mean_width": 0.371
       },
       "rolling": {
-        "coverage_pct": 80.7,
-        "mean_width": 0.345
+        "coverage_pct": 80.2,
+        "mean_width": 0.34
       }
     }
   }

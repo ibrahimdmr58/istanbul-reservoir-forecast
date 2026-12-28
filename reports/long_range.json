@@ -5,34 +5,34 @@
       "unchanged": 6.84,
       "seasonal_mean": 12.39,
       "seasonal_change": 4.0,
-      "ridge": 4.05,
-      "trees": 3.52,
+      "ridge": 4.06,
+      "trees": 3.51,
       "conditional": 3.6,
       "blend": 3.54,
-      "conditional_known_weather": 2.52,
-      "scenario_model": 3.25
+      "conditional_known_weather": 2.53,
+      "scenario_model": 3.26
     },
     "60": {
       "unchanged": 12.7,
       "seasonal_mean": 12.32,
       "seasonal_change": 6.64,
       "ridge": 6.58,
-      "trees": 6.27,
-      "conditional": 5.84,
+      "trees": 6.25,
+      "conditional": 5.86,
       "blend": 5.94,
-      "conditional_known_weather": 4.27,
-      "scenario_model": 5.1
+      "conditional_known_weather": 4.32,
+      "scenario_model": 5.13
     },
     "90": {
       "unchanged": 17.87,
       "seasonal_mean": 12.27,
       "seasonal_change": 8.4,
       "ridge": 8.6,
-      "trees": 8.84,
-      "conditional": 7.42,
-      "blend": 7.84,
-      "conditional_known_weather": 5.97,
-      "scenario_model": 7.1
+      "trees": 8.83,
+      "conditional": 7.43,
+      "blend": 7.83,
+      "conditional_known_weather": 5.95,
+      "scenario_model": 7.12
     }
   },
   "test_2019_2024": {
@@ -41,33 +41,33 @@
       "seasonal_mean": 14.13,
       "seasonal_change": 4.67,
       "ridge": 4.53,
-      "trees": 3.54,
-      "conditional": 3.76,
-      "blend": 3.75,
-      "conditional_known_weather": 2.98,
-      "scenario_model": 4.1
+      "trees": 3.56,
+      "conditional": 3.73,
+      "blend": 3.72,
+      "conditional_known_weather": 3.0,
+      "scenario_model": 4.08
     },
     "60": {
       "unchanged": 13.76,
       "seasonal_mean": 14.11,
       "seasonal_change": 8.1,
-      "ridge": 8.17,
+      "ridge": 8.16,
       "trees": 5.73,
-      "conditional": 6.08,
-      "blend": 6.33,
-      "conditional_known_weather": 5.74,
-      "scenario_model": 7.16
+      "conditional": 6.07,
+      "blend": 6.34,
+      "conditional_known_weather": 5.68,
+      "scenario_model": 7.07
     },
     "90": {
       "unchanged": 18.96,
       "seasonal_mean": 14.16,
       "seasonal_change": 10.89,
-      "ridge": 11.43,
-      "trees": 8.51,
-      "conditional": 9.39,
-      "blend": 9.42,
-      "conditional_known_weather": 8.96,
-      "scenario_model": 10.01
+      "ridge": 11.42,
+      "trees": 8.33,
+      "conditional": 9.34,
+      "blend": 9.34,
+      "conditional_known_weather": 8.84,
+      "scenario_model": 9.87
     }
   },
   "test_days": {
@@ -76,60 +76,60 @@
     "90": 1786
   },
   "test_bias": {
-    "30": 0.11,
-    "60": 1.32,
-    "90": 3.37
+    "30": 0.14,
+    "60": 1.29,
+    "90": 3.31
   },
   "test_too_high_pct": {
-    "30": 56.6,
-    "60": 60.0,
-    "90": 63.1
+    "30": 56.9,
+    "60": 59.6,
+    "90": 64.1
   },
   "since_2026": {
     "30": {
-      "days": 102,
-      "unchanged": 11.02,
-      "seasonal_change": 8.1,
-      "forecast": 6.56,
-      "scenario_model": 4.23,
-      "bias": -6.02,
-      "coverage_pct": 67.6
+      "days": 105,
+      "unchanged": 11.12,
+      "seasonal_change": 8.11,
+      "forecast": 6.78,
+      "scenario_model": 4.07,
+      "bias": -6.24,
+      "coverage_pct": 68.6
     },
     "60": {
-      "days": 89,
-      "unchanged": 20.43,
-      "seasonal_change": 15.9,
-      "forecast": 17.09,
-      "scenario_model": 5.65,
-      "bias": -15.5,
-      "coverage_pct": 48.3
+      "days": 90,
+      "unchanged": 20.45,
+      "seasonal_change": 15.92,
+      "forecast": 17.1,
+      "scenario_model": 5.9,
+      "bias": -15.61,
+      "coverage_pct": 48.9
     },
     "90": {
-      "days": 66,
-      "unchanged": 20.76,
-      "seasonal_change": 19.6,
-      "forecast": 25.23,
-      "scenario_model": 6.42,
-      "bias": -23.58,
-      "coverage_pct": 19.7
+      "days": 69,
+      "unchanged": 21.51,
+      "seasonal_change": 20.33,
+      "forecast": 25.9,
+      "scenario_model": 6.81,
+      "bias": -24.3,
+      "coverage_pct": 18.8
     }
   },
   "interval": {
     "target_pct": 80,
     "coverage_pct": {
-      "30": 74.7,
-      "60": 81.8,
-      "90": 76.7
+      "30": 75.5,
+      "60": 82.4,
+      "90": 76.5
     },
     "mean_width": {
       "30": 11.1,
       "60": 21.0,
-      "90": 26.8
+      "90": 26.6
     },
     "margin": {
-      "30": 1.9233152949124077,
-      "60": 3.562654172564173,
-      "90": 3.9108952995847526
+      "30": 1.9220647327261624,
+      "60": 3.5717126319061383,
+      "90": 3.8895493746669865
     }
   },
   "by_year": {
@@ -143,7 +143,7 @@
       "unchanged": 6.1,
       "seasonal_mean": 18.2,
       "seasonal_change": 4.3,
-      "conditional": 4.5
+      "conditional": 4.6
     },
     "30_2021": {
       "unchanged": 8.4,
@@ -155,19 +155,19 @@
       "unchanged": 7.8,
       "seasonal_mean": 7.7,
       "seasonal_change": 4.9,
-      "conditional": 3.4
+      "conditional": 3.3
     },
     "30_2023": {
       "unchanged": 7.5,
       "seasonal_mean": 28.5,
       "seasonal_change": 5.0,
-      "conditional": 4.7
+      "conditional": 4.6
     },
     "30_2024": {
       "unchanged": 17.4,
       "seasonal_mean": 1.5,
       "seasonal_change": 6.5,
-      "conditional": 2.6
+      "conditional": 2.8
     },
     "60_2019": {
       "unchanged": 13.0,
@@ -179,19 +179,19 @@
       "unchanged": 12.1,
       "seasonal_mean": 19.2,
       "seasonal_change": 7.4,
-      "conditional": 8.0
+      "conditional": 7.9
     },
     "60_2021": {
       "unchanged": 15.8,
       "seasonal_mean": 5.8,
       "seasonal_change": 9.0,
-      "conditional": 5.3
+      "conditional": 5.5
     },
     "60_2022": {
       "unchanged": 13.4,
       "seasonal_mean": 10.7,
       "seasonal_change": 9.0,
-      "conditional": 6.9
+      "conditional": 6.8
     },
     "60_2023": {
       "unchanged": 14.5,
@@ -203,31 +203,31 @@
       "unchanged": 18.4,
       "seasonal_mean": 10.0,
       "seasonal_change": 8.6,
-      "conditional": 7.9
+      "conditional": 7.8
     },
     "90_2020": {
       "unchanged": 18.0,
       "seasonal_mean": 19.2,
       "seasonal_change": 9.7,
-      "conditional": 12.0
+      "conditional": 11.6
     },
     "90_2021": {
       "unchanged": 22.0,
       "seasonal_mean": 4.6,
       "seasonal_change": 12.1,
-      "conditional": 8.1
+      "conditional": 8.0
     },
     "90_2022": {
       "unchanged": 17.3,
       "seasonal_mean": 14.1,
       "seasonal_change": 13.0,
-      "conditional": 10.1
+      "conditional": 10.3
     },
     "90_2023": {
       "unchanged": 19.1,
       "seasonal_mean": 24.0,
       "seasonal_change": 11.1,
-      "conditional": 8.8
+      "conditional": 9.0
     }
   }
 }

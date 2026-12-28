@@ -1,12 +1,12 @@
 {
   "scale": {
     "1": 1.0,
-    "2": 0.831,
+    "2": 0.83,
     "3": 0.803,
-    "4": 0.771,
-    "5": 0.761,
-    "6": 0.761,
-    "7": 0.753
+    "4": 0.773,
+    "5": 0.762,
+    "6": 0.766,
+    "7": 0.759
   },
   "selection_2014_2018": {
     "1": {
@@ -19,35 +19,35 @@
       "days": 1826,
       "mae": 0.227,
       "unchanged": 0.573,
-      "coverage_pct": 79.8
+      "coverage_pct": 80.0
     },
     "3": {
       "days": 1826,
-      "mae": 0.325,
+      "mae": 0.323,
       "unchanged": 0.845,
       "coverage_pct": 80.0
     },
     "4": {
       "days": 1826,
-      "mae": 0.422,
+      "mae": 0.419,
       "unchanged": 1.11,
-      "coverage_pct": 80.0
+      "coverage_pct": 79.9
     },
     "5": {
       "days": 1826,
-      "mae": 0.514,
+      "mae": 0.511,
       "unchanged": 1.37,
-      "coverage_pct": 79.9
+      "coverage_pct": 80.0
     },
     "6": {
       "days": 1826,
-      "mae": 0.598,
+      "mae": 0.594,
       "unchanged": 1.627,
       "coverage_pct": 80.0
     },
     "7": {
       "days": 1826,
-      "mae": 0.675,
+      "mae": 0.67,
       "unchanged": 1.881,
       "coverage_pct": 80.0
     }
@@ -57,73 +57,73 @@
       "days": 1876,
       "mae": 0.103,
       "unchanged": 0.283,
-      "coverage_pct": 86.0
+      "coverage_pct": 85.7
     },
     "2": {
       "days": 1876,
-      "mae": 0.188,
+      "mae": 0.189,
       "unchanged": 0.554,
-      "coverage_pct": 83.3
+      "coverage_pct": 82.9
     },
     "3": {
       "days": 1876,
-      "mae": 0.269,
+      "mae": 0.272,
       "unchanged": 0.819,
-      "coverage_pct": 84.6
+      "coverage_pct": 84.5
     },
     "4": {
       "days": 1876,
-      "mae": 0.348,
+      "mae": 0.353,
       "unchanged": 1.08,
-      "coverage_pct": 83.7
+      "coverage_pct": 83.6
     },
     "5": {
       "days": 1876,
-      "mae": 0.428,
+      "mae": 0.435,
       "unchanged": 1.338,
-      "coverage_pct": 83.4
+      "coverage_pct": 83.0
     },
     "6": {
       "days": 1876,
-      "mae": 0.504,
+      "mae": 0.515,
       "unchanged": 1.593,
-      "coverage_pct": 83.8
+      "coverage_pct": 83.4
     },
     "7": {
       "days": 1876,
-      "mae": 0.581,
+      "mae": 0.593,
       "unchanged": 1.847,
-      "coverage_pct": 82.7
+      "coverage_pct": 82.2
     }
   },
   "since_2026": {
     "1": {
-      "days": 155,
-      "mae": 0.221,
-      "unchanged": 0.426,
-      "coverage_pct": 65.8
+      "days": 158,
+      "mae": 0.218,
+      "unchanged": 0.425,
+      "coverage_pct": 66.5
     },
     "2": {
       "days": 8,
-      "mae": 0.308,
+      "mae": 0.316,
       "unchanged": 1.037,
       "coverage_pct": 87.5
     },
     "3": {
       "days": 5,
-      "mae": 0.119,
+      "mae": 0.123,
       "unchanged": 0.5,
       "coverage_pct": 100.0
     },
     "4": {
       "days": 5,
-      "mae": 1.095,
+      "mae": 0.877,
       "unchanged": 2.26,
-      "coverage_pct": 60.0
+      "coverage_pct": 80.0
     },
     "5": {
       "days": 1,
-      "mae": 0.145,
+      "mae": 0.144,
       "unchanged": 1.4,
       "coverage_pct": 100.0
     }

@@ -6,7 +6,7 @@
         "unchanged": 0.338
       },
       "darlik": {
-        "model": 0.138,
+        "model": 0.137,
         "unchanged": 0.323
       },
       "elmali": {
@@ -14,15 +14,15 @@
         "unchanged": 0.419
       },
       "terkos": {
-        "model": 0.248,
+        "model": 0.249,
         "unchanged": 0.37
       },
       "alibey": {
-        "model": 0.229,
+        "model": 0.23,
         "unchanged": 0.358
       },
       "buyukcekmece": {
-        "model": 0.213,
+        "model": 0.212,
         "unchanged": 0.326
       },
       "sazlidere": {
@@ -30,15 +30,15 @@
         "unchanged": 0.221
       },
       "istrancalar": {
-        "model": 1.178,
+        "model": 1.18,
         "unchanged": 1.635
       },
       "kazandere": {
-        "model": 0.367,
+        "model": 0.368,
         "unchanged": 0.534
       },
       "pabucdere": {
-        "model": 0.418,
+        "model": 0.419,
         "unchanged": 0.56
       },
       "total_from_dams": {
@@ -49,11 +49,11 @@
     },
     "pooled": {
       "omerli": {
-        "model": 0.176,
+        "model": 0.175,
         "unchanged": 0.338
       },
       "darlik": {
-        "model": 0.141,
+        "model": 0.139,
         "unchanged": 0.323
       },
       "elmali": {
@@ -61,15 +61,15 @@
         "unchanged": 0.419
       },
       "terkos": {
-        "model": 0.243,
+        "model": 0.242,
         "unchanged": 0.37
       },
       "alibey": {
-        "model": 0.233,
+        "model": 0.232,
         "unchanged": 0.358
       },
       "buyukcekmece": {
-        "model": 0.216,
+        "model": 0.215,
         "unchanged": 0.326
       },
       "sazlidere": {
@@ -77,19 +77,19 @@
         "unchanged": 0.221
       },
       "istrancalar": {
-        "model": 1.26,
+        "model": 1.256,
         "unchanged": 1.635
       },
       "kazandere": {
-        "model": 0.365,
+        "model": 0.366,
         "unchanged": 0.534
       },
       "pabucdere": {
-        "model": 0.418,
+        "model": 0.417,
         "unchanged": 0.56
       },
       "total_from_dams": {
-        "model": 0.127,
+        "model": 0.126,
         "unchanged": 0.294,
         "days": 1826
       }
@@ -105,15 +105,15 @@
       "unchanged": 0.325
     },
     "elmali": {
-      "model": 0.365,
+      "model": 0.366,
       "unchanged": 0.497
     },
     "terkos": {
-      "model": 0.154,
+      "model": 0.156,
       "unchanged": 0.295
     },
     "alibey": {
-      "model": 0.196,
+      "model": 0.198,
       "unchanged": 0.335
     },
     "buyukcekmece": {
@@ -121,72 +121,72 @@
       "unchanged": 0.28
     },
     "sazlidere": {
-      "model": 0.133,
+      "model": 0.134,
       "unchanged": 0.229
     },
     "istrancalar": {
-      "model": 1.326,
+      "model": 1.329,
       "unchanged": 1.77
     },
     "kazandere": {
-      "model": 0.396,
+      "model": 0.397,
       "unchanged": 0.546
     },
     "pabucdere": {
-      "model": 0.316,
+      "model": 0.317,
       "unchanged": 0.476
     },
     "total_from_dams": {
-      "model": 0.096,
+      "model": 0.097,
       "unchanged": 0.283,
       "days": 1876
     }
   },
   "since_2026": {
     "omerli": {
-      "model": 0.34,
-      "unchanged": 0.643
+      "model": 0.338,
+      "unchanged": 0.653
     },
     "darlik": {
-      "model": 0.27,
-      "unchanged": 0.487
+      "model": 0.276,
+      "unchanged": 0.502
     },
     "elmali": {
-      "model": 1.15,
-      "unchanged": 1.324
+      "model": 1.128,
+      "unchanged": 1.304
     },
     "terkos": {
-      "model": 0.205,
-      "unchanged": 0.374
+      "model": 0.21,
+      "unchanged": 0.369
     },
     "alibey": {
-      "model": 0.572,
-      "unchanged": 0.823
+      "model": 0.567,
+      "unchanged": 0.829
     },
     "buyukcekmece": {
-      "model": 0.197,
-      "unchanged": 0.389
+      "model": 0.198,
+      "unchanged": 0.383
     },
     "sazlidere": {
-      "model": 0.174,
-      "unchanged": 0.348
+      "model": 0.169,
+      "unchanged": 0.346
     },
     "istrancalar": {
-      "model": 1.939,
-      "unchanged": 2.472
+      "model": 1.935,
+      "unchanged": 2.428
     },
     "kazandere": {
-      "model": 0.349,
-      "unchanged": 0.57
+      "model": 0.347,
+      "unchanged": 0.565
     },
     "pabucdere": {
-      "model": 0.204,
-      "unchanged": 0.419
+      "model": 0.203,
+      "unchanged": 0.415
     },
     "total_from_dams": {
-      "model": 0.191,
-      "unchanged": 0.423,
-      "days": 140
+      "model": 0.187,
+      "unchanged": 0.422,
+      "days": 143
     }
   }
 }

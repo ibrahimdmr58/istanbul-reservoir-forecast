@@ -3,13 +3,13 @@
  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.tr",
  "attribution": "Kaynak: dolulukorani.com (resmi kurum verilerinden derlenmiştir)",
  "source": "dolulukorani.com ölçüm arşivi: resmi kurum verilerinden, kapasite ağırlıklı günlük il oranı",
- "generatedAt": "2026-12-25T00:15:39.887Z",
+ "generatedAt": "2026-12-28T11:39:53.486Z",
  "province": {
   "slug": "istanbul",
   "name": "İstanbul"
  },
  "days": 1100,
- "count": 188,
+ "count": 192,
  "data": [
   {
    "date": "2026-04-16",
@@ -762,6 +762,22 @@
   {
    "date": "2026-12-24",
    "fill_rate": 74.2
+  },
+  {
+   "date": "2026-12-25",
+   "fill_rate": 73.9
+  },
+  {
+   "date": "2026-12-26",
+   "fill_rate": 73.8
+  },
+  {
+   "date": "2026-12-27",
+   "fill_rate": 73.7
+  },
+  {
+   "date": "2026-12-28",
+   "fill_rate": 74
   }
  ],
  "dsi_official": [
@@ -1370,6 +1386,10 @@
    "fill_rate": 29.5
   },
   {
+   "date": "2024-12-25",
+   "fill_rate": 29.7
+  },
+  {
    "date": "2025-05-15",
    "fill_rate": 80.5
   },
@@ -1974,6 +1994,10 @@
    "fill_rate": 17.6
   },
   {
+   "date": "2025-12-25",
+   "fill_rate": 17.5
+  },
+  {
    "date": "2026-05-15",
    "fill_rate": 71.7
   },
@@ -2576,6 +2600,10 @@
   {
    "date": "2026-12-24",
    "fill_rate": 74.1
+  },
+  {
+   "date": "2026-12-25",
+   "fill_rate": 73.8
   }
  ]
 }
