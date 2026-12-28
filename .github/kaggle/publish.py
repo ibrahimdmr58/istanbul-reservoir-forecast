@@ -3,7 +3,7 @@
     pip install "kaggle>=2.2" && python .github/kaggle/publish.py [--details]
 
 The first run creates a public dataset, later runs add a version. `--details` also sends the cover
-image, the sources and the update frequency again; this makes a hidden dataset public.
+image, the columns, the sources and the update frequency again; this makes a hidden dataset public.
 """
 import json
 import shutil
@@ -15,6 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 TABLES = HERE.parents[1] / "data" / "processed"
 COVER = "dataset-cover-image.png"
+LICENCE = "Attribution 4.0 International (CC BY 4.0)"  # the same licence as "CC-BY-4.0" in the metadata
 
 
 def build(folder, owner):
@@ -30,6 +31,16 @@ def build(folder, owner):
     shutil.copy(HERE / COVER, folder)
     (folder / "dataset-metadata.json").write_text(json.dumps(metadata, ensure_ascii=False), "utf-8")
     return metadata["id"]
+
+
+def send_details(api, dataset, folder):
+    """Send what the upload leaves out: the cover image, the columns, the sources and the frequency."""
+    file = folder / "dataset-metadata.json"
+    metadata = json.loads(file.read_text("utf-8"))
+    # Kaggle accepts only the short name in an upload and only the full name here.
+    metadata["licenses"] = [{"name": LICENCE}]
+    file.write_text(json.dumps(metadata, ensure_ascii=False), "utf-8")
+    api.dataset_metadata_update(dataset, str(folder))
 
 
 def status(api, dataset):
@@ -63,7 +74,7 @@ def main():
                 if status(api, dataset) == "ready":
                     break
                 time.sleep(10)
-            api.dataset_metadata_update(dataset, str(folder))
+            send_details(api, dataset, folder)
 
 
 if __name__ == "__main__":

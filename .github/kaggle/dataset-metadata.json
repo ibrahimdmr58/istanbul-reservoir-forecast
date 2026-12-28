@@ -11,8 +11,7 @@
     "time series analysis",
     "weather and climate",
     "environment",
-    "tabular",
-    "turkey"
+    "tabular"
   ],
   "expectedUpdateFrequency": "monthly",
   "userSpecifiedSources": "[IBB Open Data Portal](https://data.ibb.gov.tr/), ISKI; [dolulukorani.com](https://www.dolulukorani.com/veri); [Open-Meteo.com](https://open-meteo.com/)",
