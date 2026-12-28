@@ -122,8 +122,8 @@ globalThis.createForecaster = function (M) {
     Math.max((forecast - actual) / Math.max(forecast - low, 0.01), (actual - forecast) / Math.max(high - forecast, 0.01));
   const rollingScale = ratios => {
     if (ratios.length < 15) return 1;
-    const last = ratios.slice(-30).sort((a, b) => a - b);
-    return last[Math.ceil(0.8 * (1 + 1 / 30) * (last.length - 1) - 1e-9)];
+    const last = ratios.slice(-60).sort((a, b) => a - b);
+    return last[Math.ceil(0.8 * (1 + 1 / 60) * (last.length - 1) - 1e-9)];
   };
   const scaleInterval = (f, scale) =>
     ({ ...f, low: clip(f.forecast - scale * (f.forecast - f.low)), high: clip(f.forecast + scale * (f.high - f.forecast)) });

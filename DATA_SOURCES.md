@@ -25,7 +25,8 @@ The weather points were placed with the [reservoir locations](https://data.ibb.g
 ## Open-Meteo
 
 `open_meteo_daily.csv`: [Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api), five points, daily.
-`open_meteo_past_forecasts.csv`: [Previous Runs API](https://open-meteo.com/en/docs/previous-runs-api), weather forecasts issued 1-7 days before each day, since 20 January 2024.
+`open_meteo_past_forecasts.csv`: [Previous Runs API](https://open-meteo.com/en/docs/previous-runs-api), weather forecasts issued 1-7 days before each day, since 20 January 2024. The column `precipitation_second` is the rain of the ECMWF model (IFS 0.25°, since 4 February 2024).
+Live rain is the mean of the default model and ECMWF. ECMWF open data: [CC BY 4.0](https://www.ecmwf.int/en/forecasts/datasets/open-data).
 Data licence: [CC BY 4.0](https://open-meteo.com/en/licence). The free API is [for non-commercial use](https://open-meteo.com/en/terms).
 Attribution: Weather data by [Open-Meteo.com](https://open-meteo.com/).
 

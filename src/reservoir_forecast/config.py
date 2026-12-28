@@ -54,6 +54,8 @@ WEATHER_START = "2000-08-01"
 OPEN_METEO_ARCHIVE = "https://archive-api.open-meteo.com/v1/archive"
 OPEN_METEO_PAST_FORECASTS = "https://previous-runs-api.open-meteo.com/v1/forecast"
 OPEN_METEO_FORECAST = "https://api.open-meteo.com/v1/forecast"
+# Rain is the mean of the default model of Open-Meteo and this second one.
+SECOND_WEATHER_MODEL = "ecmwf_ifs025"
 OCCUPANCY_API = "https://www.dolulukorani.com/api/v1/provinces/istanbul"
 DAM_API = "https://www.dolulukorani.com/api/v1/dams"
 DAM_API_IDS = {dam: dam for dam in DAMS} | {"pabucdere": "papucdere"}

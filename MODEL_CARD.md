@@ -18,26 +18,27 @@ Error by the age of the last measurement. The weather of the days in between is 
 **Limits**
 - The error is about three times higher on rainy days. On 15 October 2026 the occupancy rose by 7 points in one day; the model expected a small part of it.
 - The 2026 test uses weather published afterwards. Live errors can be slightly higher; the forecasts recorded every day will show by how much.
-- The interval was too narrow in 2026: it covered 66% instead of 80%. The page now adjusts its width by the errors of the last 30 measured days. That gives 77% in 2026 and 80% in 2019-2024. The idea came after seeing the 2026 result, so 2026 is not a fully independent test of it.
+- The interval was too narrow in 2026: it covered 66% instead of 80%. The page now adjusts its width by the errors of the last 60 measured days. That gives 77% in 2026 and 81% in 2019-2024. With 60 days instead of 30, a few bad days widen it less; the balance of width and coverage was better in 2014-2018, 2019-2024 and 2026. The idea came after seeing the 2026 result, so 2026 is not a fully independent test of it.
 
 ## Week-ahead forecast (1-7 days)
 
 - **Method:** the daily model is applied day after day, with the weather forecast of Open-Meteo for the coming days.
+- **Rain:** the mean of two weather models, the default one of Open-Meteo and ECMWF. Compared with the default one alone, the mean error over 1-7 days fell from 0.368 to 0.363 on the DSI series and from 0.806 to 0.779 in 2026. The gain is small and not statistically certain. ECMWF alone was not better in both periods. If ECMWF does not answer, the default model is used alone.
 - **Test:** archived weather forecasts, only those issued before the start day. The width of the interval was set on the DSI series (2024-2025) and tested on 2026.
 
 Mean absolute error since April 2026:
 
 | Days ahead | 1 | 2 | 3 | 5 | 7 |
 |---|---|---|---|---|---|
-| **Model with the weather forecast** | 0.23 | 0.44 | 0.57 | 0.99 | 1.34 |
-| Model with average weather | 0.23 | 0.50 | 0.70 | 1.21 | 1.66 |
-| Model if the weather were known | 0.22 | 0.42 | 0.54 | 0.90 | 1.18 |
-| Unchanged | 0.42 | 0.83 | 1.19 | 2.06 | 2.77 |
-| Values inside the 80% interval | 94% | 91% | 90% | 85% | 86% |
+| **Model with the weather forecast** | 0.23 | 0.43 | 0.57 | 0.97 | 1.30 |
+| Model with average weather | 0.23 | 0.50 | 0.70 | 1.23 | 1.65 |
+| Model if the weather were known | 0.22 | 0.42 | 0.54 | 0.92 | 1.18 |
+| Unchanged | 0.43 | 0.84 | 1.19 | 2.06 | 2.76 |
+| Values inside the 80% interval | 92% | 90% | 89% | 84% | 88% |
 
 **Limits**
-- The interval is a little too wide: it covers 85-94% instead of 80%.
-- The test year is a single season with much rain. On the DSI series, mostly in dry months, the error at 7 days is 0.52.
+- The interval is a little too wide: it covers 84-92% instead of 80%.
+- The test year is a single season with much rain. On the DSI series, mostly in dry months, the error at 7 days is 0.51.
 
 ## Reservoir model (next day)
 
@@ -61,7 +62,7 @@ Mean absolute error since April 2026:
 **Limits**
 - Istrancalar and Elmalı are small and can fill or empty within days, so their errors are the largest.
 - The 2026 source uses other capacities than the training data for some reservoirs (Pabuçdere: 35 instead of 58.5 million m³).
-- Adding up the ten forecasts gives a slightly better city total than the daily model in 2019-2024 (0.096 against 0.103). The page still uses the daily model, which has a tested interval.
+- Adding up the ten forecasts gives a slightly better city total than the daily model in 2019-2024 (0.096 against 0.103). In 2026, with the rain of the last day still a forecast, averaging the two brought nothing. The page uses the daily model, which has a tested interval.
 
 ## Monthly retraining
 

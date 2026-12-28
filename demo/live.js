@@ -4,6 +4,7 @@
   const OCCUPANCY = "https://www.dolulukorani.com/api/v1/provinces/istanbul";
   const DAMS = "https://www.dolulukorani.com/api/v1/dams";
   const WEATHER = "https://api.open-meteo.com/v1/forecast";
+  const SECOND_MODEL = "ecmwf_ifs025";
   const STORE = "istanbul-reservoir-forecast";
   const isPercentage = v => typeof v === "number" && v >= 0 && v <= 100;
   // Turkish time, whatever the visitor's time zone is.
@@ -27,12 +28,23 @@
     return Object.fromEntries(data
       .filter(d => isPercentage(d.fill_rate) && /^\d{4}-\d\d-\d\d$/.test(d.date)).map(d => [d.date, d.fill_rate]));
   }
-  /** The last 92 days, today and the forecast for a week: mean of the five points, and rain0-rain4 for each point. */
+  /** The last 92 days, today and the forecast for a week: mean of the five points, and rain0-rain4 for each point.
+      Rain is the mean of two weather models; if the second one does not answer, the first is used alone. */
   async function fetchWeather(points) {
     const fields = { rain: "precipitation_sum", et0: "et0_fao_evapotranspiration", snow: "snowfall_sum", temp: "temperature_2m_mean" };
-    const query = new URLSearchParams({ latitude: points.map(p => p[0]).join(), longitude: points.map(p => p[1]).join(),
-      daily: Object.values(fields).join(), past_days: 92, forecast_days: 8, timezone: "Europe/Istanbul" });
-    const data = await getJson(`${WEATHER}?${query}`), result = {};
+    const load = options => getJson(`${WEATHER}?${new URLSearchParams({ latitude: points.map(p => p[0]).join(),
+      longitude: points.map(p => p[1]).join(), past_days: 92, forecast_days: 8, timezone: "Europe/Istanbul", ...options })}`);
+    const [data, second] = await Promise.all([load({ daily: Object.values(fields).join() }),
+      load({ daily: fields.rain, models: SECOND_MODEL }).catch(error => { console.warn(error); return null; })]);
+    data.forEach((point, k) => {
+      const other = second?.[k]?.daily, days = new Map(other?.time.map((date, i) => [date, other[fields.rain][i]]));
+      point.daily[fields.rain] = point.daily[fields.rain].map((rain, i) => {
+        const known = [rain, days.get(point.daily.time[i])].filter(v => typeof v === "number")
+          .map(v => Math.max(0, v)); // ECMWF can give -0.2 mm
+        return known.length ? known.reduce((a, b) => a + b) / known.length : null;
+      });
+    });
+    const result = {};
     data[0].daily.time.forEach((date, i) => {
       const day = {};
       for (const name in fields) {

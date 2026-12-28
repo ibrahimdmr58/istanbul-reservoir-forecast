@@ -123,3 +123,20 @@ def test_long_range_is_recorded_once_and_scored(world):
     world.update(now=at("2026-12-25T10:00"), date="2026-12-25", value=74.0)
     r.main()
     assert world["page"]()["long_range_recorded"]["30"] == {"count": 1, "mae": 4.0}
+
+
+@pytest.mark.parametrize("second, expected", [
+    ([3.0, 6.0], [2.0, 4.0]), ([3.0, None], [2.0, 2.0]), (None, [1.0, 2.0]),
+    ([-0.2, 6.0], [0.5, 4.0])])
+def test_rain_is_the_mean_of_two_weather_models(monkeypatch, second, expected):
+    """A missing day or a missing second model must not leave a gap."""
+    def answer(url, daily, models=None, **params):
+        if models and not second:
+            raise r.requests.ConnectTimeout("no answer")
+        rain = second if models else [1.0, 2.0]
+        values = {v: rain if v == "precipitation_sum" else [0.0, 0.0] for v in daily.split(",")}
+        return [{"daily": {"time": ["2026-12-24", "2026-12-25"], **values}} for _ in c.WEATHER_POINTS]
+
+    monkeypatch.setattr(r, "get_json", answer)
+    table = r.live_weather()
+    assert table["precip_mm"].tolist() == expected and list(table) == list(c.WEATHER_COLUMNS.values())

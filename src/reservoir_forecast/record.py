@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 
 import joblib
 import pandas as pd
+import requests
 
 from . import config as c
 from . import scenarios
@@ -41,19 +42,32 @@ def measurement_history():
     return {d["date"]: float(d["fill_rate"]) for d in data if d["fill_rate"] is not None}
 
 
-def live_weather():
+def weather_model(columns, **model):
     """The last 92 days, today and the forecast for a week; mean of all points."""
     points = c.WEATHER_POINTS.values()
     data = get_json(
         c.OPEN_METEO_FORECAST,
         latitude=",".join(str(p[0]) for p in points),
         longitude=",".join(str(p[1]) for p in points),
-        daily=",".join(c.WEATHER_COLUMNS),
-        past_days=92, forecast_days=8, timezone="Europe/Istanbul",
+        daily=",".join(columns),
+        past_days=92, forecast_days=8, timezone="Europe/Istanbul", **model,
     )
     table = pd.concat([pd.DataFrame(p["daily"]) for p in data])
     table["time"] = pd.to_datetime(table["time"])
-    return table.groupby("time")[list(c.WEATHER_COLUMNS)].mean().rename(columns=c.WEATHER_COLUMNS)
+    table["precipitation_sum"] = table["precipitation_sum"].astype(float).clip(lower=0)  # ECMWF can give -0.2 mm
+    return table.groupby("time")[list(columns)].mean().rename(columns=c.WEATHER_COLUMNS)
+
+
+def live_weather():
+    """Rain is the mean of two weather models; if the second one does not answer, the first is used alone."""
+    table = weather_model(c.WEATHER_COLUMNS)
+    try:
+        second = weather_model(["precipitation_sum"], models=c.SECOND_WEATHER_MODEL)
+    except (requests.RequestException, KeyError, TypeError) as error:
+        print(f"the second weather model is not available: {type(error).__name__}")
+        return table
+    rain = pd.concat([table["precip_mm"], second["precip_mm"].reindex(table.index)], axis=1)
+    return table.assign(precip_mm=rain.mean(axis=1))
 
 
 def extend_weather(live):

@@ -80,6 +80,13 @@ def test_week_starts_with_the_expected_value(states):
     assert states["tooOld"]["week"] == states["noWeather"]["week"] == []
 
 
+def test_rain_is_the_mean_of_two_weather_models(states):
+    assert all(day["rain"] == 2.5 for day in states["twoModels"]["week"])
+    assert all(day["rain"] == 0.5 for day in states["negativeRain"]["week"])  # never below zero
+    # Without the second model the page goes on with the first one.
+    assert states["oneModel"]["week"] == states["published"]["week"]
+
+
 def test_forecast_recorded_in_advance_is_shown_and_marked(states):
     last = states["recorded"]["days"][0]
     assert (last["date"], last["forecast"], last["actual"]) == ("2027-01-05", 71, 71.5)

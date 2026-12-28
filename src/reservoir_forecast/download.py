@@ -57,9 +57,8 @@ def download_weather():
     return f"weather: {len(table)} rows, last day {end}"
 
 
-def _past_forecasts(start, end):
+def _past_forecasts(start, end, variables, **model):
     """Weather forecasts issued 1-7 days before each day, as daily values for every point."""
-    variables = ("precipitation", "temperature_2m", "snowfall", "et0_fao_evapotranspiration")
     points = list(c.WEATHER_POINTS.values())
     data = get_json(
         c.OPEN_METEO_PAST_FORECASTS,
@@ -67,6 +66,7 @@ def _past_forecasts(start, end):
         longitude=",".join(str(p[1]) for p in points),
         start_date=start.isoformat(), end_date=end.isoformat(), timezone="Europe/Istanbul",
         hourly=",".join(f"{v}_previous_day{lead}" for v in variables for lead in range(1, 8)),
+        **model,
     )
     parts = []
     for name, point in zip(c.WEATHER_POINTS, data, strict=True):
@@ -90,7 +90,11 @@ def download_past_forecasts():
     last = date.today() - timedelta(days=7)
     while start <= last:
         end = min(start + timedelta(days=240), last)
-        parts.append(_past_forecasts(start, end))
+        variables = ("precipitation", "temperature_2m", "snowfall", "et0_fao_evapotranspiration")
+        first = _past_forecasts(start, end, variables)
+        second = _past_forecasts(start, end, ("precipitation",), models=c.SECOND_WEATHER_MODEL)
+        parts.append(first.merge(second.rename(columns={"precipitation": "precipitation_second"}),
+                                 on=["date", "point", "lead"], how="left"))
         start = end + timedelta(days=1)
     table = pd.concat(parts, ignore_index=True)
     table.to_csv(path, index=False)

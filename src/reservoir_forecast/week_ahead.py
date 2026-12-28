@@ -22,8 +22,10 @@ FIELDS = ["precip_mm", "snow_cm", "et0_mm", "temp_mean_c"]
 def read_past_forecasts(days):
     """{lead: table of the weather forecast issued `lead` days before each day}; mean of the points."""
     names = c.WEATHER_COLUMNS | {"precipitation": "precip_mm", "snowfall": "snow_cm", "temperature_2m": "temp_mean_c"}
-    t = pd.read_csv(c.RAW / c.FILE_PAST_FORECASTS, parse_dates=["date"]).rename(columns=names)
-    mean = t.groupby(["lead", "date"])[FIELDS].mean()
+    t = pd.read_csv(c.RAW / c.FILE_PAST_FORECASTS, parse_dates=["date"])
+    # As on the page: the mean of the two weather models, or the one that is there.
+    t["precipitation"] = t[["precipitation", "precipitation_second"]].clip(lower=0).mean(axis=1)
+    mean = t.rename(columns=names).groupby(["lead", "date"])[FIELDS].mean()
     return {lead: mean.loc[lead].reindex(days) for lead in range(1, MAX_STEPS + 1)}
 
 

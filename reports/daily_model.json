@@ -68,7 +68,7 @@
       },
       "rolling": {
         "coverage_pct": 76.9,
-        "mean_width": 0.739
+        "mean_width": 0.698
       }
     }
   },
@@ -101,8 +101,8 @@
         "mean_width": 0.374
       },
       "rolling": {
-        "coverage_pct": 80.2,
-        "mean_width": 0.357
+        "coverage_pct": 80.7,
+        "mean_width": 0.345
       }
     }
   }

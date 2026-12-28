@@ -18,7 +18,7 @@ from . import config as c
 SELECTION_YEARS = range(2014, 2019)  # settings are chosen here
 TEST_YEARS = range(2019, 2025)       # never used for selection
 QUANTILES = (0.1, 0.9)               # 80% interval
-SCALE_DAYS, SCALE_MIN_DAYS = 30, 15  # days used to adjust the width of the interval
+SCALE_DAYS, SCALE_MIN_DAYS = 60, 15  # days used to adjust the width of the interval
 
 
 def build_features(daily, by_point=False, target_day_rain=False):
