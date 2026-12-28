@@ -1,6 +1,6 @@
 # Istanbul reservoir forecast
 
-[Türkçe](README.tr.md) · [Model card](MODEL_CARD.md) · [Data sources](DATA_SOURCES.md)
+[Live page](https://huggingface.co/spaces/ibrahimdmr58/istanbul-reservoir-forecast) · [Türkçe](README.tr.md) · [Model card](MODEL_CARD.md) · [Data sources](DATA_SOURCES.md)
 
 Forecasts how full Istanbul's reservoirs will be tomorrow, in the coming week and in 30 to 90 days, using 25 years of open data.
 A web page compares each day's forecast with the value that is published afterwards.
@@ -38,7 +38,7 @@ Tomorrow's forecast is also made for each of the ten reservoirs. It beats "uncha
 
 ## Demo
 
-Open `demo/index.html` in a browser. There is nothing to install and no server.
+Open the [live page](https://huggingface.co/spaces/ibrahimdmr58/istanbul-reservoir-forecast), or `demo/index.html` in a browser. There is nothing to install and no server.
 The page fetches the latest measurement and weather, then runs the models in the browser.
 
 - If today's measurement is published, it shows that value, the forecast for today and the expected value for tomorrow.

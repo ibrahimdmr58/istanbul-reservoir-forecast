@@ -9,4 +9,4 @@ pinned: false
 license: mit
 ---
 
-The web page of the project; Hugging Face reads its settings from the lines above.
+The web page of the [project](https://github.com/ibrahimdmr58/istanbul-reservoir-forecast); Hugging Face reads its settings from the lines above.

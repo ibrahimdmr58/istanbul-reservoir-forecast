@@ -1,6 +1,6 @@
 # İstanbul Baraj Doluluk Tahmini
 
-[English](README.md) · [Model kartı](MODEL_CARD.md) · [Veri kaynakları](DATA_SOURCES.md)
+[Canlı sayfa](https://huggingface.co/spaces/ibrahimdmr58/istanbul-reservoir-forecast) · [English](README.md) · [Model kartı](MODEL_CARD.md) · [Veri kaynakları](DATA_SOURCES.md)
 
 25 yıllık açık veriyle İstanbul barajlarının yarınki, önümüzdeki 7 günkü ve 30-90 gün sonraki doluluğunu tahmin eder.
 Web sayfası her günün tahminini, sonradan açıklanan ölçümle karşılaştırır.
@@ -28,7 +28,7 @@ Ortalama mutlak sapma, yüzde puan; düşük değer daha iyidir. Her yıl, yaln�
 
 ## Demo
 
-`demo/index.html` dosyası tarayıcıda açılır. Kurulum, sunucu ya da günlük komut gerekmez; internet bağlantısı yeterlidir.
+[Canlı sayfa](https://huggingface.co/spaces/ibrahimdmr58/istanbul-reservoir-forecast) ya da `demo/index.html` dosyası tarayıcıda açılır. Kurulum, sunucu ya da günlük komut gerekmez; internet bağlantısı yeterlidir.
 
 - Bugünün ölçümü açıklandıysa: bugünün ölçülen değeri, bugün için üretilen tahmin ve yarının beklenen değeri.
 - Açıklanmadıysa: son ölçüm, o güne ait tahmin ve bugünün beklenen değeri.

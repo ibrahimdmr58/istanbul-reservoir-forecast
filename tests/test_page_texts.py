@@ -14,7 +14,7 @@ DEMO = Path(__file__).parents[1] / "demo"
 class FixedTexts(HTMLParser):
     """Collects the texts and labels that have no English version."""
 
-    VOID = {"meta", "link", "input", "br", "path", "circle"}
+    VOID = {"meta", "link", "base", "input", "br", "path", "circle"}
 
     def __init__(self):
         super().__init__()
