@@ -1,0 +1,70 @@
+"""Publish data/processed as a Kaggle dataset; the owner of the API token becomes its owner.
+
+    pip install "kaggle>=2.2" && python .github/kaggle/publish.py [--details]
+
+The first run creates a public dataset, later runs add a version. `--details` also sends the cover
+image, the sources and the update frequency again; this makes a hidden dataset public.
+"""
+import json
+import shutil
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+HERE = Path(__file__).parent
+TABLES = HERE.parents[1] / "data" / "processed"
+COVER = "dataset-cover-image.png"
+
+
+def build(folder, owner):
+    """Write the files to upload and return the name of the dataset."""
+    metadata = json.loads((HERE / "dataset-metadata.json").read_text("utf-8"))
+    metadata["id"] = metadata["id"].replace("OWNER", owner)
+    # The same description as on Hugging Face, without the settings above it.
+    metadata["description"] = (TABLES / "README.md").read_text("utf-8").split("---\n", 2)[2].strip()
+    for table in metadata["resources"]:
+        # Without the byte order mark, which Kaggle would show as part of the first column name.
+        text = (TABLES / table["path"]).read_text("utf-8-sig")
+        (folder / table["path"]).write_text(text, "utf-8", newline="\n")
+    shutil.copy(HERE / COVER, folder)
+    (folder / "dataset-metadata.json").write_text(json.dumps(metadata, ensure_ascii=False), "utf-8")
+    return metadata["id"]
+
+
+def status(api, dataset):
+    """The state of the dataset, or None if it does not exist (Kaggle answers 403 or 404)."""
+    from requests import HTTPError
+    try:
+        return api.dataset_status(dataset)
+    except HTTPError as error:
+        if error.response is not None and error.response.status_code in (403, 404):
+            return None
+        raise
+
+
+def main():
+    from kaggle.api.kaggle_api_extended import KaggleApi
+    api = KaggleApi()
+    api.authenticate()
+    owner = api.get_config_value("username")
+    if not owner:
+        raise SystemExit("The Kaggle token is missing or not valid")
+    with tempfile.TemporaryDirectory() as name:
+        folder = Path(name)
+        dataset = build(folder, owner)
+        new = status(api, dataset) is None
+        if new:
+            api.dataset_create_new_cli(str(folder), public=True)
+        else:
+            api.dataset_create_version_cli(str(folder), "Update the data")
+        if new or "--details" in sys.argv:
+            for _ in range(30):
+                if status(api, dataset) == "ready":
+                    break
+                time.sleep(10)
+            api.dataset_metadata_update(dataset, str(folder))
+
+
+if __name__ == "__main__":
+    main()

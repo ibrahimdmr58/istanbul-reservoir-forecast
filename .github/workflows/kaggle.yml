@@ -1,0 +1,45 @@
+name: Publish to Kaggle
+# Copies data/processed/ to a Kaggle dataset. Needs the secret KAGGLE_API_TOKEN; without it, it does nothing.
+# It is separate from the retraining, so that a problem at Kaggle does not make the retraining run again.
+on:
+  push:
+    branches: [main]
+    paths: ["data/processed/**", ".github/kaggle/**"]
+  workflow_run:
+    workflows: ["Monthly retraining"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle
+
+jobs:
+  dataset:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      EVENT: ${{ github.event_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 20
+      - id: check
+        run: |
+          changed=$(git log --since="1 hour ago" --format=%h -- data/processed)
+          if [ -z "$KAGGLE_API_TOKEN" ]; then echo "No Kaggle token, nothing to do"
+          elif [ "$EVENT" = workflow_run ] && [ -z "$changed" ]; then echo "The data has not changed"
+          else echo "needed=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.check.outputs.needed == 'true'
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - if: steps.check.outputs.needed == 'true'
+        run: pip install "kaggle>=2.2"
+      - if: steps.check.outputs.needed == 'true'
+        run: python .github/kaggle/publish.py ${{ github.event_name == 'workflow_dispatch' && '--details' || '' }}

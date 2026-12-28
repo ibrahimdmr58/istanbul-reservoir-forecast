@@ -49,13 +49,14 @@ The page fetches the latest measurement and weather, then runs the models in the
 
 ## Automation
 
-Three GitHub Actions workflows keep the project up to date without anyone running a command:
+Four GitHub Actions workflows keep the project up to date without anyone running a command:
 
 | Workflow | When | What it does |
 |---|---|---|
 | [`daily.yml`](.github/workflows/daily.yml) | Every day after the measurement, with backup runs | Records tomorrow's forecast in `data/live/forecast_log.json` before the value is published |
 | [`retrain.yml`](.github/workflows/retrain.yml) | 28th of each month, with two backup runs | Downloads the sources, retrains, runs all tests, updates the reports |
 | [`publish.yml`](.github/workflows/publish.yml) | After each of these | Copies the page, the models and the clean data to Hugging Face |
+| [`kaggle.yml`](.github/workflows/kaggle.yml) | After each retraining | Copies the clean data to a Kaggle dataset, if a Kaggle token is set |
 
 A retrained model is used only if it is not clearly worse than the fixed one on the last 30 measured days, and nothing is published if a data check or a test fails.
 The IBB portal does not answer GitHub's servers, so the yearly population file is only updated when the pipeline runs on another computer; no forecast uses it.

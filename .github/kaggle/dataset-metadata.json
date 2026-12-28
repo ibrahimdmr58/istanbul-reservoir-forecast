@@ -1,0 +1,331 @@
+{
+  "title": "Istanbul Reservoir Levels, Weather and Water Use",
+  "subtitle": "Daily levels of ten reservoirs since 2000 with weather data, updated monthly",
+  "id": "OWNER/istanbul-reservoir-levels",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0"
+    }
+  ],
+  "keywords": [
+    "time series analysis",
+    "weather and climate",
+    "environment",
+    "tabular",
+    "turkey"
+  ],
+  "expectedUpdateFrequency": "monthly",
+  "userSpecifiedSources": "[IBB Open Data Portal](https://data.ibb.gov.tr/), ISKI; [dolulukorani.com](https://www.dolulukorani.com/veri); [Open-Meteo.com](https://open-meteo.com/)",
+  "resources": [
+    {
+      "path": "istanbul_daily.csv",
+      "description": "One row per day: occupancy of the ten reservoirs, rain, water use and weather",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "description": "Day",
+            "type": "datetime"
+          },
+          {
+            "name": "occupancy_total",
+            "description": "Occupancy of all ten reservoirs together, % of capacity",
+            "type": "numeric"
+          },
+          {
+            "name": "occupancy_source",
+            "description": "Where the total comes from: ibb_dams (calculated from the ten reservoirs), ibb_total (published total) or dolulukorani.com",
+            "type": "string"
+          },
+          {
+            "name": "occupancy_omerli",
+            "description": "Occupancy of Ömerli, % of capacity",
+            "type": "numeric"
+          },
+          {
+            "name": "occupancy_darlik",
+            "description": "Occupancy of Darlık, % of capacity",
+            "type": "numeric"
+          },
+          {
+            "name": "occupancy_elmali",
+            "description": "Occupancy of Elmalı, % of capacity",
+            "type": "numeric"
+          },
+          {
+            "name": "occupancy_terkos",
+            "description": "Occupancy of Terkos, % of capacity",
+            "type": "numeric"
+          },
+          {
+            "name": "occupancy_alibey",
+            "description": "Occupancy of Alibey, % of capacity",
+            "type": "numeric"
+          },
+          {
+            "name": "occupancy_buyukcekmece",
+            "description": "Occupancy of Büyükçekmece, % of capacity",
+            "type": "numeric"
+          },
+          {
+            "name": "occupancy_sazlidere",
+            "description": "Occupancy of Sazlıdere, % of capacity",
+            "type": "numeric"
+          },
+          {
+            "name": "occupancy_istrancalar",
+            "description": "Occupancy of Istrancalar, % of capacity",
+            "type": "numeric"
+          },
+          {
+            "name": "occupancy_kazandere",
+            "description": "Occupancy of Kazandere, % of capacity",
+            "type": "numeric"
+          },
+          {
+            "name": "occupancy_pabucdere",
+            "description": "Occupancy of Pabuçdere, % of capacity",
+            "type": "numeric"
+          },
+          {
+            "name": "rain_omerli_mm",
+            "description": "Rain measured at Ömerli, mm (ISKI, 2011 - February 2024)",
+            "type": "numeric"
+          },
+          {
+            "name": "rain_darlik_mm",
+            "description": "Rain measured at Darlık, mm (ISKI, 2011 - February 2024)",
+            "type": "numeric"
+          },
+          {
+            "name": "rain_elmali_mm",
+            "description": "Rain measured at Elmalı, mm (ISKI, 2011 - February 2024)",
+            "type": "numeric"
+          },
+          {
+            "name": "rain_terkos_mm",
+            "description": "Rain measured at Terkos, mm (ISKI, 2011 - February 2024)",
+            "type": "numeric"
+          },
+          {
+            "name": "rain_buyukcekmece_mm",
+            "description": "Rain measured at Büyükçekmece, mm (ISKI, 2011 - February 2024)",
+            "type": "numeric"
+          },
+          {
+            "name": "rain_sazlidere_mm",
+            "description": "Rain measured at Sazlıdere, mm (ISKI, 2011 - February 2024)",
+            "type": "numeric"
+          },
+          {
+            "name": "rain_alibey_mm",
+            "description": "Rain measured at Alibey, mm (ISKI, 2011 - February 2024)",
+            "type": "numeric"
+          },
+          {
+            "name": "rain_kazandere_mm",
+            "description": "Rain measured at Kazandere, mm (ISKI, 2011 - February 2024)",
+            "type": "numeric"
+          },
+          {
+            "name": "rain_pabucdere_mm",
+            "description": "Rain measured at Pabuçdere, mm (ISKI, 2011 - February 2024)",
+            "type": "numeric"
+          },
+          {
+            "name": "rain_istrancalar_mm",
+            "description": "Rain measured at Istrancalar, mm (ISKI, 2011 - February 2024)",
+            "type": "numeric"
+          },
+          {
+            "name": "consumption_m3",
+            "description": "Water used by the city on that day, m³ (2011 - February 2024)",
+            "type": "numeric"
+          },
+          {
+            "name": "temp_mean_c",
+            "description": "Mean air temperature, °C, mean of five weather points near the reservoirs",
+            "type": "numeric"
+          },
+          {
+            "name": "temp_max_c",
+            "description": "Highest air temperature, °C, mean of the five points",
+            "type": "numeric"
+          },
+          {
+            "name": "precip_mm",
+            "description": "Precipitation, mm, mean of the five points (Open-Meteo)",
+            "type": "numeric"
+          },
+          {
+            "name": "snow_cm",
+            "description": "Snowfall, cm, mean of the five points",
+            "type": "numeric"
+          },
+          {
+            "name": "et0_mm",
+            "description": "Reference evapotranspiration (evaporation), mm, mean of the five points",
+            "type": "numeric"
+          },
+          {
+            "name": "precip_buyukcekmece_mm",
+            "description": "Precipitation at the Büyükçekmece weather point, mm (Open-Meteo)",
+            "type": "numeric"
+          },
+          {
+            "name": "precip_darlik_mm",
+            "description": "Precipitation at the Darlık weather point, mm (Open-Meteo)",
+            "type": "numeric"
+          },
+          {
+            "name": "precip_istranca_mm",
+            "description": "Precipitation at the Istranca weather point, mm (Open-Meteo)",
+            "type": "numeric"
+          },
+          {
+            "name": "precip_omerli_mm",
+            "description": "Precipitation at the Ömerli weather point, mm (Open-Meteo)",
+            "type": "numeric"
+          },
+          {
+            "name": "precip_terkos_mm",
+            "description": "Precipitation at the Terkos weather point, mm (Open-Meteo)",
+            "type": "numeric"
+          }
+        ]
+      }
+    },
+    {
+      "path": "district_yearly.csv",
+      "description": "Water use and population by district and year",
+      "schema": {
+        "fields": [
+          {
+            "name": "district",
+            "description": "District of Istanbul",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "description": "Year",
+            "type": "integer"
+          },
+          {
+            "name": "consumption_m3",
+            "description": "Water used in the year, m³",
+            "type": "numeric"
+          },
+          {
+            "name": "source",
+            "description": "Source file: ibb_2000_2015, ibb_2015_2022 or ibb_2023_monthly_sum",
+            "type": "string"
+          },
+          {
+            "name": "old_boundary",
+            "description": "True before 2009, when the district borders were different",
+            "type": "boolean"
+          },
+          {
+            "name": "suspicious",
+            "description": "True if the value is far from the usual level of the district",
+            "type": "boolean"
+          },
+          {
+            "name": "population",
+            "description": "Registered population",
+            "type": "numeric"
+          },
+          {
+            "name": "litres_per_person_day",
+            "description": "Water use per person and day, litres",
+            "type": "numeric"
+          }
+        ]
+      }
+    },
+    {
+      "path": "district_monthly_2023.csv",
+      "description": "Water use by district and month in 2023",
+      "schema": {
+        "fields": [
+          {
+            "name": "district",
+            "description": "District of Istanbul",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "description": "Year",
+            "type": "integer"
+          },
+          {
+            "name": "month",
+            "description": "Month, 1-12",
+            "type": "integer"
+          },
+          {
+            "name": "consumption_m3",
+            "description": "Water used in the month, m³",
+            "type": "numeric"
+          },
+          {
+            "name": "suspicious",
+            "description": "True if the value is more than three times the usual month of the district",
+            "type": "boolean"
+          }
+        ]
+      }
+    },
+    {
+      "path": "monthly_supply.csv",
+      "description": "Water supplied to the city by month",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "description": "Year",
+            "type": "integer"
+          },
+          {
+            "name": "month",
+            "description": "Month, 1-12",
+            "type": "integer"
+          },
+          {
+            "name": "m3",
+            "description": "Water supplied, m³",
+            "type": "integer"
+          },
+          {
+            "name": "source",
+            "description": "ibb_monthly (published) or daily_sum (sum of the daily records)",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "yearly_water.csv",
+      "description": "Water used and supplied by year since 1991",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "description": "Year",
+            "type": "integer"
+          },
+          {
+            "name": "consumption_m3",
+            "description": "Water used, m³",
+            "type": "integer"
+          },
+          {
+            "name": "supplied_m3",
+            "description": "Water supplied, m³; empty in the years without data",
+            "type": "numeric"
+          }
+        ]
+      }
+    }
+  ]
+}
