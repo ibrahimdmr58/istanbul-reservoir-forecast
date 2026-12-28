@@ -1,11 +1,12 @@
-name: Publish the page
-# Copies demo/ to a Hugging Face Space. Needs the repository variable HF_SPACE (user/space) and the
-# secret HF_TOKEN (a token with write access); without the variable it does nothing. A Space that does
-# not exist yet is created as private; the visibility of an existing one is left alone.
+name: Publish to Hugging Face
+# Copies demo/ to a Space, and models/ and data/processed/ to a model and a dataset of the same name.
+# Needs the repository variable HF_SPACE (user/name) and the secret HF_TOKEN (a token with write access);
+# without the variable it does nothing. A Space that does not exist yet is created as private, the model
+# and the dataset as public; existing ones keep their visibility.
 on:
   push:
     branches: [main]
-    paths: ["demo/**"]
+    paths: ["demo/**", "models/**", "data/processed/**"]
   workflow_call:
   workflow_dispatch:
 
@@ -30,3 +31,7 @@ jobs:
       - run: pip install "huggingface_hub>=1"
       - run: hf repos create "$HF_SPACE" --type space --space-sdk static --private --exist-ok
       - run: hf upload "$HF_SPACE" demo . --repo-type space --delete "*" --commit-message "Update the page"
+      - run: hf repos create "$HF_SPACE" --type model --public --exist-ok
+      - run: hf upload "$HF_SPACE" models . --repo-type model --delete "*" --commit-message "Update the models"
+      - run: hf repos create "$HF_SPACE" --type dataset --public --exist-ok
+      - run: hf upload "$HF_SPACE" data/processed . --repo-type dataset --delete "*" --commit-message "Update the data"

@@ -1,6 +1,6 @@
 # Istanbul reservoir forecast
 
-[Live page](https://huggingface.co/spaces/ibrahimdmr58/istanbul-reservoir-forecast) · [Türkçe](README.tr.md) · [Model card](MODEL_CARD.md) · [Data sources](DATA_SOURCES.md)
+[Live page](https://huggingface.co/spaces/ibrahimdmr58/istanbul-reservoir-forecast) · [Models](https://huggingface.co/ibrahimdmr58/istanbul-reservoir-forecast) · [Dataset](https://huggingface.co/datasets/ibrahimdmr58/istanbul-reservoir-forecast) · [Türkçe](README.tr.md) · [Model card](MODEL_CARD.md) · [Data sources](DATA_SOURCES.md)
 
 Forecasts how full Istanbul's reservoirs will be tomorrow, in the coming week and in 30 to 90 days, using 25 years of open data.
 A web page compares each day's forecast with the value that is published afterwards.
@@ -55,7 +55,7 @@ Three GitHub Actions workflows keep the project up to date without anyone runnin
 |---|---|---|
 | [`daily.yml`](.github/workflows/daily.yml) | Every day after the measurement, with backup runs | Records tomorrow's forecast in `data/live/forecast_log.json` before the value is published |
 | [`retrain.yml`](.github/workflows/retrain.yml) | 28th of each month, with two backup runs | Downloads the sources, retrains, runs all tests, updates the reports |
-| [`publish.yml`](.github/workflows/publish.yml) | After each of these | Copies the page to a Hugging Face Space |
+| [`publish.yml`](.github/workflows/publish.yml) | After each of these | Copies the page, the models and the clean data to Hugging Face |
 
 A retrained model is used only if it is not clearly worse than the fixed one on the last 30 measured days, and nothing is published if a data check or a test fails.
 The IBB portal does not answer GitHub's servers, so the yearly population file is only updated when the pipeline runs on another computer; no forecast uses it.
